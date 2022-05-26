@@ -1,7 +1,8 @@
 ## 5-43-API-Gateway-part1
 
-### API Gateway – Overview
-![image](https://user-images.githubusercontent.com/35751560/170475461-a45a4bf9-839c-4964-b8ee-bcb98741768b.png)
+* API Gateway – Overview
+
+image::https://user-images.githubusercontent.com/35751560/170475461-a45a4bf9-839c-4964-b8ee-bcb98741768b.png[]
 ----
 Helps expose Lambda, HTTP & AWS Services as an API
 
@@ -75,8 +76,10 @@ AWS Service
 ### Solution Architecture Discussion : API Gateway in front of S3 
 ----
 You will be impacted by the 10 MB payload size limit for below Architecture
-![image](https://user-images.githubusercontent.com/35751560/170475830-1fb5f745-8732-4944-899a-dadc0049e871.png)
+----
+image::https://user-images.githubusercontent.com/35751560/170475830-1fb5f745-8732-4944-899a-dadc0049e871.png[v]
 
+----
 better Architecture:
 ![image](https://user-images.githubusercontent.com/35751560/170475908-72d29eed-cada-4620-a76b-90009be9446e.png)
 

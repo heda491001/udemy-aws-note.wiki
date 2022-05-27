@@ -1,6 +1,6 @@
 ## 5-43-API-Gateway-part1
 
-* API Gateway – Overview
+#### API Gateway – Overview
 
 image::https://user-images.githubusercontent.com/35751560/170475461-a45a4bf9-839c-4964-b8ee-bcb98741768b.png[]
 ----
@@ -21,13 +21,13 @@ Limits to know:
         # quite importtent , 
         even the lambda has a timeout for 15mins , 
         the API Gateway will be timeout in 29s anyway
-
+    
     10 MB max payload size
 ----
 
 
 
-### Deployment Stages
+#### Deployment Stages
 ----
 API changes are deployed to “Stages” (as many as you want)
 
@@ -38,7 +38,7 @@ Stages can be rolled back as a history of deployments is kept
 
 
 
-### Integrations
+#### Integrations
 ----
 HTTP
     Expose HTTP endpoints in the backend
@@ -73,7 +73,7 @@ AWS Service
 
 
 
-### Solution Architecture Discussion : API Gateway in front of S3 
+#### Solution Architecture Discussion : API Gateway in front of S3 
 ----
 You will be impacted by the 10 MB payload size limit for below Architecture
 ----
@@ -86,8 +86,8 @@ better Architecture:
 
 
 
-==== Endpoint Types ==============================================
-
+#### Endpoint Types 
+----
 Edge-Optimized (default): 
     For global clients
     Requests are routed through the CloudFront Edge locations 
@@ -102,11 +102,11 @@ Regional:
 Private:
     Can only be accessed from your VPC using an interface VPC endpoint (ENI)
     Use a resource policy to define access
+----
 
 
-
-==== Caching API responses =======================================
-
+#### Caching API responses
+----
 Caching reduces the number of calls made to the backend
 
 Default TTL (time to live) is 300 seconds
@@ -125,11 +125,12 @@ Able to flush the entire cache (invalidate it) immediately
 Cache encryption option
 
 Cache capacity between 0.5GB to 237GB
+----
 
 
 
-
-==== API Gateway - Errors ===============================
+#### API Gateway - Errors
+----
 4xx means Client errors
     400: Bad Request
     403: Access Denied,WAF filtered
@@ -144,10 +145,10 @@ Cache capacity between 0.5GB to 237GB
         – ex 
             Endpoint Request Timed-out Exception
             API Gateway requests time out after 29 second maximum
+----
 
-
-==== API Gateway – Security ============================
-
+#### API Gateway – Security 
+----
 Load SSL certificates and use Route53 to define a CNAME
 
 Resource Policy (~S3 Bucket Policy):
@@ -160,6 +161,9 @@ IAM Execution Roles for API Gateway at the API level
 CORS (Cross-origin resource sharing):
 Browser based security
 Control which domains can call your API
+----
+
+
 © Stephane Maarek
 NOT FOR DISTRIBUTION © Stephane Maarek www.datacumulus.com
 API Gateway – Authentication

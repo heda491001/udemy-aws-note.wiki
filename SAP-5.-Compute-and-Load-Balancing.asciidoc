@@ -1,6 +1,6 @@
-## 5-43-API-Gateway-part1
+# 5-43-API-Gateway-part1
 
-#### API Gateway – Overview
+## API Gateway – Overview
 
 image::https://user-images.githubusercontent.com/35751560/170475461-a45a4bf9-839c-4964-b8ee-bcb98741768b.png[]
 ----

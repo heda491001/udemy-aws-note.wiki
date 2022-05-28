@@ -2,6 +2,9 @@
 
 ## API Gateway – Overview
 
+Page. 224
+
+
 image::https://user-images.githubusercontent.com/35751560/170475461-a45a4bf9-839c-4964-b8ee-bcb98741768b.png[]
 ----
 Helps expose Lambda, HTTP & AWS Services as an API
@@ -141,7 +144,7 @@ Cache capacity between 0.5GB to 237GB
         and occasionally for out-of-order invocations due to heavy loads.
     503: Service Unavailable Exception
     504: Integration Failure 
-        – ex 
+        e.g.
             Endpoint Request Timed-out Exception
             API Gateway requests time out after 29 second maximum
 ----
@@ -158,23 +161,41 @@ IAM Execution Roles for API Gateway at the API level
     To invoke a Lambda Function, an AWS service...
 
 CORS (Cross-origin resource sharing):
-Browser based security
-Control which domains can call your API
+    Browser based security
+    Control which domains can call your API
 ----
 
 
 ## API Gateway – Authentication
 ----
 IAM based access (AWS_IAM)
-Good for providing access within your
-infrastructure
-Pass IAM credentials in headers through Sig V4
-Lambda Authorizer (formerly Custom
-Authorizer)
-Use Lambda to verify a custom OAuth / SAML /
-3 rd party authentication
-Cognito User Pools
-Client authenticates with Cognito
-Client passes the token to API Gateway
-API Gateway knows out-of-the-box how to verify
+    Good for providing access within your infrastructure
+    Pass IAM credentials in headers through Sig V4
 
+Lambda Authorizer (formerly Custom Authorizer)
+    Use Lambda to verify a custom OAuth / SAML / 3 rd party  authentication
+
+Cognito User Pools
+    Client authenticates with Cognito
+    Client passes the token to API Gateway
+    API Gateway knows out-of-the-box how to verify
+----
+image::https://user-images.githubusercontent.com/35751560/170841815-64eef9ae-457f-467d-9ff5-9b29c38d7ed2.png[]
+
+
+## API Gateway – Logging, Monitoring, Tracing
+----
+CloudWatch Logs:
+    Enable CloudWatch logging at the Stage level (with Log Level – ERROR, INFO)
+    Can log full requests / responses data
+    Can send API Gateway Access Logs (customizable)
+    Can send logs directly into Kinesis Data Firehose (as an alternative to CW logs)
+
+CloudWatch Metrics:
+    Metrics are by stage, possibility to enable detailed metrics
+    IntegrationLatency, Latency, CacheHitCount, CacheMissCount
+
+X-Ray:
+    Enable tracing to get extra information about requests in API Gateway 
+    X-Ray API Gateway + AWS Lambda gives you the full picture
+----

@@ -2,7 +2,7 @@
 
 ## API Gateway – Overview
 
-image::https://user-images.githubusercontent.com/35751560/170475461-a45a4bf9-839c-4964-b8ee-bcb98741768b.png[]
+image::.\image\5\170475461-a45a4bf9-839c-4964-b8ee-bcb98741768b.png[]
 ----
 Helps expose Lambda, HTTP & AWS Services as an API
 

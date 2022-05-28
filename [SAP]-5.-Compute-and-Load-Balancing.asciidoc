@@ -1,6 +1,7 @@
-# 5-43-API-Gateway-part1
 
-## API Gateway – Overview
+## 5-43-API-Gateway-part1
+
+### API Gateway – Overview
 
 Page. 224
 
@@ -28,7 +29,7 @@ Limits to know:
     10 MB max payload size
 ----
 
-## Deployment Stages
+### Deployment Stages
 ----
 API changes are deployed to “Stages” (as many as you want)
 
@@ -39,7 +40,7 @@ Stages can be rolled back as a history of deployments is kept
 
 
 
-## Integrations
+### Integrations
 ----
 HTTP
     Expose HTTP endpoints in the backend
@@ -74,7 +75,7 @@ AWS Service
 
 
 
-## Solution Architecture Discussion : API Gateway in front of S3 
+### Solution Architecture Discussion : API Gateway in front of S3 
 
 ----
 You will be impacted by the 10 MB payload size limit for below Architecture
@@ -88,7 +89,7 @@ better Architecture:
 image::https://user-images.githubusercontent.com/35751560/170475908-72d29eed-cada-4620-a76b-90009be9446e.png[]
 
 
-## Endpoint Types 
+### Endpoint Types 
 ----
 Edge-Optimized (default): 
     For global clients
@@ -107,7 +108,7 @@ Private:
 ----
 
 
-## Caching API responses
+### Caching API responses
 ----
 Caching reduces the number of calls made to the backend
 
@@ -131,7 +132,7 @@ Cache capacity between 0.5GB to 237GB
 
 
 
-## API Gateway - Errors
+### API Gateway - Errors
 ----
 4xx means Client errors
     400: Bad Request
@@ -144,12 +145,12 @@ Cache capacity between 0.5GB to 237GB
         and occasionally for out-of-order invocations due to heavy loads.
     503: Service Unavailable Exception
     504: Integration Failure 
-        e.g.
+        Ex
             Endpoint Request Timed-out Exception
             API Gateway requests time out after 29 second maximum
 ----
 
-## API Gateway – Security 
+### API Gateway – Security 
 ----
 Load SSL certificates and use Route53 to define a CNAME
 
@@ -166,7 +167,7 @@ CORS (Cross-origin resource sharing):
 ----
 
 
-## API Gateway – Authentication
+### API Gateway – Authentication
 ----
 IAM based access (AWS_IAM)
     Good for providing access within your infrastructure
@@ -183,7 +184,7 @@ Cognito User Pools
 image::https://user-images.githubusercontent.com/35751560/170841815-64eef9ae-457f-467d-9ff5-9b29c38d7ed2.png[]
 
 
-## API Gateway – Logging, Monitoring, Tracing
+### API Gateway – Logging, Monitoring, Tracing
 ----
 CloudWatch Logs:
     Enable CloudWatch logging at the Stage level (with Log Level – ERROR, INFO)
@@ -199,3 +200,347 @@ X-Ray:
     Enable tracing to get extra information about requests in API Gateway 
     X-Ray API Gateway + AWS Lambda gives you the full picture
 ----
+
+## 5-44-API-Gateway-part2
+Page. 234
+
+### API Gateway – Usage Plans & API Keys
+
+----
+If you want to make an API available as an offering ($) to your customers
+
+Usage Plan:
+    who can access one or more deployed API stages and methods
+    how much and how fast they can access them
+    uses API keys to identify API clients and meter access
+    configure throttling limits and quota limits that are enforced on individual client
+
+API Keys:
+    alphanumeric string values to distribute to your customers
+    Ex: WBjHxNtoAb4WPKBC7cGm64CBibIb24b4jt8jJHo9
+    Can use with usage plans to control access
+    Throttling limits are applied to the API keys
+    Quotas limits is the overall number of maximum requests
+
+----
+
+### API Gateway – WebSocket API – Overview
+----
+What’s WebSocket?
+    Two-way interactive communication between a user’s browser and a server
+    Server can push information to the client
+    This enables stateful application use cases
+
+WebSocket APIs are often used in real- time applications 
+    such as 
+        chat applications, collaboration platforms,
+        multiplayer games, and financial trading platforms.
+
+Works with AWS Services (Lambda, DynamoDB) or HTTP endpoints
+----
+image::https://user-images.githubusercontent.com/35751560/170842117-8eb8c6a9-35a3-442d-b5a2-6f9a4b03e05f.png[]
+
+
+### Server to Client Messaging @connections used for replies to clients
+
+image::https://user-images.githubusercontent.com/35751560/170842320-45070770-6d67-4804-9ecd-e30292f88ef8.png[]
+
+
+
+## 5-45-AWS-AppSync
+Page. 237
+
+### AWS AppSync - Overview
+----
+AppSync is a managed service that uses GraphQL
+
+GraphQL makes it easy for applications to get exactly the data they need.
+
+This includes combining data from one or more sources
+    such as
+        NoSQL data stores, Relational databases, HTTP APIs…
+        Integrates with DynamoDB, Aurora, Elasticsearch & others
+        Custom sources with AWS Lambda
+
+Retrieve data in real-time 
+    with WebSocket 
+    or MQTT on WebSocket
+
+For mobile apps: 
+    local data access & data synchronization
+
+It all starts with uploading one GraphQL schema
+----
+
+### AppSync Diagram
+
+image::https://user-images.githubusercontent.com/35751560/170842499-59331e94-7e0f-4683-866a-cfdea49a23ab.png[]
+
+
+## 4-46-Route53-part1
+
+Page 239
+
+### Route 53 – Record Types
+
+----
+A 
+    – maps a hostname to IPv4
+AAAA 
+    – maps a hostname to IPv6
+CNAME 
+    – maps a hostname to another hostname
+    The target is a domain name which must have an A or AAAA record
+    Can’t create a CNAME record for the top node of a DNS namespace (Zone Apex)
+    Example: 
+        you can’t create for example.com, 
+        but you can create for www.example.com
+
+NS 
+    – Name Servers for the Hosted Zone
+    Control how traffic is routed for a domain
+----
+
+### Route 53 – Diagram for A record
+
+image::https://user-images.githubusercontent.com/35751560/170842549-ea3ee32e-9cd6-4252-b3cf-a05753b63bfd.png[]
+
+
+### Route 53 – CNAME vs.Alias
+----
+AWS Resources 
+    (Load Balancer, CloudFront...) expose an AWS hostname:
+        lb1-1234.us-east-2.elb.amazonaws.com 
+    and you want myapp.mydomain.com
+
+CNAME:
+    Points a hostname to any other hostname. 
+        (app.mydomain.com => blabla.anything.com)
+    ONLY FOR NON ROOT DOMAIN 
+        (aka. something.mydomain.com)
+
+Alias:
+    Points a hostname to an AWS Resource 
+        (app.mydomain.com => blabla.amazonaws.com)
+    Works for ROOT DOMAIN and NON ROOT DOMAIN 
+        (aka mydomain.com)
+    Free of charge
+    Native health check
+----
+### Route 53 – Alias Records Targets
+
+----
+Elastic Load Balancers
+CloudFront Distributions
+API Gateway
+Elastic Beanstalk environments
+S3 Websites
+VPC Interface Endpoints
+Global Accelerator accelerator
+Route 53 record in the same hosted zone
+
+*You cannot set an ALIAS record for an EC2 DNS name
+----
+
+### Route 53 – Records TTL (Time To Live)
+
+image::https://user-images.githubusercontent.com/35751560/170842585-c11e3bfe-63af-41ea-bb85-c0c55ae1f1a0.png[]
+
+----
+High TTL – e.g., 24 hr
+Less traffic on Route 53
+Possibly outdated records
+Low TTL – e.g., 60 sec.
+More traffic on Route 53 ($$)
+Records are outdated for less
+time
+Easy to change records
+Except for Alias records, TTL
+is mandatory for each DNS
+record
+
+----
+
+### Routing Policies – Simple
+image::https://user-images.githubusercontent.com/35751560/170842599-c11282b6-2e7c-430e-a4d5-977a66366a7b.png[]
+
+Typically, route traffic to a single
+resource
+Can’t be associated with Health
+Checks
+Can specify multiple values in the
+same record
+If multiple values are returned, a
+random one is chosen by the client
+
+
+
+
+### Routing Policies – Weighted
+image::https://user-images.githubusercontent.com/35751560/170842621-235578a9-a307-4915-8d16-2f5045ba43ff.png[]
+Control the % of the requests that go to
+each specific resource
+Can be associated with Health Checks
+Use cases: load balancing between regions,
+testing new application versions…
+
+
+
+
+### Routing Policies – Latency -based
+
+Redirect to the resource that
+has the least latency close to us
+Super helpful when latency for
+users is a priority
+Latency is based on traffic
+between users and AWS
+Regions
+Germany users may be
+directed to the US (if that’s the
+lowest latency)
+Can be associated with Health
+Checks (has a failover
+capability)
+
+image::https://user-images.githubusercontent.com/35751560/170842631-58f8f891-b97a-4070-85ba-b420d4246c70.png[]
+
+
+### Routing Policies – Failover (Active-Passive)
+image::https://user-images.githubusercontent.com/35751560/170842666-fc66d3e8-5bd7-4448-bad7-e8136e8d0316.png[]
+
+
+### Routing Policies – Geolocation
+image::https://user-images.githubusercontent.com/35751560/170842694-5a77986d-2203-442c-ba56-c916639fe353.png[]
+
+Different from Latency-based!
+This routing is based on user location
+Specify location by Continent, Country
+or by US State (if there’s overlapping,
+most precise location selected)
+Should create a “Default” record (in
+case there’s no match on location)
+Use cases: website localization, restrict
+content distribution, load balancing, …
+Can be associated with Health Checks
+
+
+### Routing Policies – Geoproximity
+
+Route traffic to your resources based on the geographic location of users and
+resources
+Ability to shift more traffic to resources based on the defined bias
+To change the size of the geographic region, specify bias values:
+To expand (1 to 99) – more traffic to the resource
+To shrink (-1 to -99) – less traffic to the resource
+Resources can be:
+AWS resources (specify AWS region)
+Non-AWS resources (specify Latitude and Longitude)
+You must use Route 53 Traffic Flow to use this feature
+
+
+image::https://user-images.githubusercontent.com/35751560/170842712-2b72da89-484b-46e2-b2d6-733914a77efa.png[]
+
+
+
+image::https://user-images.githubusercontent.com/35751560/170842715-d95de006-2eac-435d-a66a-97043fd7734a.png[]
+
+
+### Route 53–Traffic flow
+
+image::https://user-images.githubusercontent.com/35751560/170842731-8f7b15dd-b03c-4017-b380-4d9ad32bf144.png[]
+
+Simplify the process of creating and
+maintaining records in large and
+complex configurations
+Visual editor to manage complex
+routing decision trees
+Configurations can be saved as
+Traffic Flow Policy Can be applied to different Route 53
+Hosted Zones (different domain
+names)
+Supports versioning
+
+
+### Routing Policies – Multi-Value
+Use when routing traffic to multiple resources
+Route 53 return multiple values/resources
+Can be associated with Health Checks (return only values for healthy resources)
+Up to 8 healthy records are returned for each Multi-Value query
+Multi-Value is not a substitute for having an ELB
+
+
+image::https://user-images.githubusercontent.com/35751560/170842743-0c3abf2f-8d96-4039-9166-b06041e45dc2.png[]
+
+
+### Route 53 – Hosted Zones
+A container for records that define how to route traffic to a domain and
+its subdomains
+Public Hosted Zones – contains records that specify how to route
+traffic on the Internet (public domain names)
+application1.mypublicdomain.com
+Private Hosted Zones – contain records that specify how you route
+traffic within one or more VPCs (private domain names)
+application1.company.internal
+
+
+
+
+### Route 53 – Public vs. Private Hosted Zones
+
+image::https://user-images.githubusercontent.com/35751560/170842762-7d2f065a-5555-44e0-835b-3b0b64e5c6c9.png[]
+
+
+### Route 53 – Good to Know
+For internal private DNS (Private Hosted Zone), you must enable the VPC
+settings enableDnsHostnames and enableDnsSupport
+DNS Security Extensions (DNSSEC)
+A protocol for securing DNS traffic, verifies DNS data integrity and origin
+Protects against Man in the Middle (MITM) attacks
+Route 53 supports both DNSSEC for Domain Registeration and DNSSEC Signing
+Works only with Public Hosted Zones
+Route 53 with 3rd Registrar
+You can buy the domain out of AWS and use Route 53 as the DNS provider
+Update the NS records on the 3rd party Registrar
+
+### Route 53 – Health Checks
+
+image::https://user-images.githubusercontent.com/35751560/170842781-851c6ce2-85af-4751-b922-057bed9f6d00.png[]
+
+HTTP Health Checks are only for public
+resources
+Health Check => Automated DNS Failover:
+1. Health checks that monitor an endpoint
+(application, server, other AWS resource)
+2. Health checks that monitor other health
+checks (Calculated Health Checks)
+3. Health checks that monitor CloudWatch
+Alarms (full control !!) – e.g., throttles of
+DynamoDB, alarms on RDS, custom metrics,
+… (helpful for private resources)
+Health Checks are integrated with CW
+metrics
+
+
+### Route 53 – Calculated Health Checks
+
+image::https://user-images.githubusercontent.com/35751560/170842798-33f974af-3c95-4aac-9038-8e0d654eafc7.png[]
+
+Combine the results of multiple Health
+Checks into a single Health Check
+You can use OR, AND, or NOT
+Can monitor up to 256 Child Health Checks
+Specify how many of the health checks need
+to pass to make the parent pass
+Usage: perform maintenance to your website
+without causing all health checks to fail
+
+
+image::[]
+image::[]
+image::[]
+image::[]
+image::[]
+image::[]
+image::[]
+image::[]

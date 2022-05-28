@@ -1,0 +1,4 @@
+# up load a image to github
+
+image::https://user-images.githubusercontent.com/35751560/170842320-45070770-6d67-4804-9ecd-e30292f88ef8.png[]
+

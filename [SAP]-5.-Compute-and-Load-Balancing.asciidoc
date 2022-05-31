@@ -342,158 +342,164 @@ Route 53 record in the same hosted zone
 
 
 ====== Route 53 – Records TTL (Time To Live) ======
+
+High TTL – e.g., 24 hr
+    Less traffic on Route 53
+    Possibly outdated records
+
+Low TTL – e.g., 60 sec.
+    More traffic on Route 53 ($$)
+    Records are outdated for less time
+    Easy to change records
+
+Except for Alias records, TTL is mandatory for each DNS record
 ----
 image::https://user-images.githubusercontent.com/35751560/170842585-c11e3bfe-63af-41ea-bb85-c0c55ae1f1a0.png[]
 ----
-
-High TTL – e.g., 24 hr
-Less traffic on Route 53
-Possibly outdated records
-Low TTL – e.g., 60 sec.
-More traffic on Route 53 ($$)
-Records are outdated for less
-time
-Easy to change records
-Except for Alias records, TTL
-is mandatory for each DNS
-record
-
-
-
 ====== Routing Policies – Simple ======
+
+Typically, route traffic to a single resource
+
+Can’t be associated with Health Checks
+
+Can specify multiple values in the same record
+
+If multiple values are returned, a random one is chosen by the client
 ----
 image::https://user-images.githubusercontent.com/35751560/170842599-c11282b6-2e7c-430e-a4d5-977a66366a7b.png[]
 ----
-
-Typically, route traffic to a single
-resource
-Can’t be associated with Health
-Checks
-Can specify multiple values in the
-same record
-If multiple values are returned, a
-random one is chosen by the client
-
-
-
-
 ====== Routing Policies – Weighted ======
+
+Control the % of the requests that go to each specific resource
+
+Can be associated with Health Checks 
+
+Use cases: 
+    load balancing between regions,
+    testing new application versions…
 ----
 image::https://user-images.githubusercontent.com/35751560/170842621-235578a9-a307-4915-8d16-2f5045ba43ff.png[]
 ----
-
-Control the % of the requests that go to
-each specific resource
-Can be associated with Health Checks
-Use cases: load balancing between regions,
-testing new application versions…
-
-
-
 ====== Routing Policies – Latency -based ======
 
-Redirect to the resource that
-has the least latency close to us
-Super helpful when latency for
-users is a priority
-Latency is based on traffic
-between users and AWS
-Regions
-Germany users may be
-directed to the US (if that’s the
-lowest latency)
-Can be associated with Health
-Checks (has a failover
-capability)
+Redirect to the resource that has the least latency close to us
+
+Super helpful when latency for users is a priority
+
+Latency is based on traffic between users and AWS Regions
+
+Germany users may be directed to the US (if that’s the lowest latency)
+
+Can be associated with Health Checks (has a failover capability)
 ----
 image::https://user-images.githubusercontent.com/35751560/170842631-58f8f891-b97a-4070-85ba-b420d4246c70.png[]
 ----
-
-
 ====== Routing Policies – Failover (Active-Passive) ======
 ----
 image::https://user-images.githubusercontent.com/35751560/170842666-fc66d3e8-5bd7-4448-bad7-e8136e8d0316.png[]
 ----
-
-
-
 ====== Routing Policies – Geolocation ======
+
+Different from Latency-based!
+
+This routing is based on user location 
+
+Specify location by 
+    Continent 
+    Country
+    US State 
+    (if there’s overlapping,  most precise location selected)
+
+Should create a “Default” record 
+    (in case there’s no match on location)
+
+Use cases: 
+    website localization, restrict
+    content distribution, load balancing, …
+
+Can be associated with Health Checks
 ----
 image::https://user-images.githubusercontent.com/35751560/170842694-5a77986d-2203-442c-ba56-c916639fe353.png[]
 ----
-
-Different from Latency-based!
-This routing is based on user location
-Specify location by Continent, Country
-or by US State (if there’s overlapping,
-most precise location selected)
-Should create a “Default” record (in
-case there’s no match on location)
-Use cases: website localization, restrict
-content distribution, load balancing, …
-Can be associated with Health Checks
-
-
-
 ====== Routing Policies – Geoproximity ======
 
-Route traffic to your resources based on the geographic location of users and
-resources
+Route traffic to your resources based on 
+    the geographic location of users 
+    and resources
+
 Ability to shift more traffic to resources based on the defined bias
-To change the size of the geographic region, specify bias values:
-To expand (1 to 99) – more traffic to the resource
-To shrink (-1 to -99) – less traffic to the resource
+
+To change the size of the geographic region, 
+    specify bias values:
+        To expand (1 to 99) – more traffic to the resource
+        To shrink (-1 to -99) – less traffic to the resource
+
 Resources can be:
-AWS resources (specify AWS region)
-Non-AWS resources (specify Latitude and Longitude)
+    AWS resources 
+        (specify AWS region)
+    Non-AWS resources 
+        (specify Latitude and Longitude)
+
 You must use Route 53 Traffic Flow to use this feature
 ----
 image::https://user-images.githubusercontent.com/35751560/170842712-2b72da89-484b-46e2-b2d6-733914a77efa.png[]
 image::https://user-images.githubusercontent.com/35751560/170842715-d95de006-2eac-435d-a66a-97043fd7734a.png[]
 ----
-
-
-
 ====== Route 53–Traffic flow ======
+
+* a feature of Route53
+
+Simplify the process 
+    of creating and maintaining records 
+    in large and complex configurations
+
+Visual editor to manage complex routing decision trees
+
+Configurations can be saved as Traffic Flow Policy 
+    Can be applied to different Route 53 Hosted Zones 
+        (different domain names)
+    Supports versioning
 ----
 image::https://user-images.githubusercontent.com/35751560/170842731-8f7b15dd-b03c-4017-b380-4d9ad32bf144.png[]
 ----
-Simplify the process of creating and
-maintaining records in large and
-complex configurations
-Visual editor to manage complex
-routing decision trees
-Configurations can be saved as
-Traffic Flow Policy Can be applied to different Route 53
-Hosted Zones (different domain
-names)
-Supports versioning
-
-
-
 ====== Routing Policies – Multi-Value ====== 
 
 Use when routing traffic to multiple resources
+
 Route 53 return multiple values/resources
-Can be associated with Health Checks (return only values for healthy resources)
+
+Can be associated with Health Checks 
+    (return only values for healthy resources)
+
 Up to 8 healthy records are returned for each Multi-Value query
+
 Multi-Value is not a substitute for having an ELB
 ----
 image::https://user-images.githubusercontent.com/35751560/170842743-0c3abf2f-8d96-4039-9166-b06041e45dc2.png[]
+
+
+
+
+
+##  5-47-Route53-part2
+Page 254
 ----
-
-
-
 ====== Route 53 – Hosted Zones ======
 
-A container for records that define how to route traffic to a domain and
-its subdomains
-Public Hosted Zones – contains records that specify how to route
-traffic on the Internet (public domain names)
-application1.mypublicdomain.com
-Private Hosted Zones – contain records that specify how you route
-traffic within one or more VPCs (private domain names)
-application1.company.internal
+A container for records 
+    that define how to route traffic to a domain and its subdomains
+
+Public Hosted Zones 
+    contains records that specify how to route traffic on the Internet 
+        (public domain names)
+    e.g. 
+        application1.mypublicdomain.com
+            
+Private Hosted Zones 
+    contain records that specify how you route traffic within one or more VPCs
+        (private domain names)
+    e.g.
+        application1.company.internal
 
 
 
@@ -501,65 +507,169 @@ application1.company.internal
 ----
 image::https://user-images.githubusercontent.com/35751560/170842762-7d2f065a-5555-44e0-835b-3b0b64e5c6c9.png[]
 ----
-
-
-
 ====== Route 53 – Good to Know ======
 
-For internal private DNS (Private Hosted Zone), you must enable the VPC
-settings enableDnsHostnames and enableDnsSupport
+For internal private DNS (Private Hosted Zone), you must enable 2 VPC settings 
+    - enableDnsHostnames 
+    - enableDnsSupport
+
 DNS Security Extensions (DNSSEC)
-A protocol for securing DNS traffic, verifies DNS data integrity and origin
-Protects against Man in the Middle (MITM) attacks
-Route 53 supports both DNSSEC for Domain Registeration and DNSSEC Signing
-Works only with Public Hosted Zones
+    A protocol for securing DNS traffic, verifies DNS data integrity and origin
+    Protects against Man in the Middle (MITM) attacks
+    Route 53 supports both DNSSEC for Domain Registeration and DNSSEC Signing
+    Works only with Public Hosted Zones
+
 Route 53 with 3rd Registrar
-You can buy the domain out of AWS and use Route 53 as the DNS provider
-Update the NS records on the 3rd party Registrar
+    You can buy the domain out of AWS and use Route 53 as the DNS provider
+    Update the NS records on the 3rd party Registrar
 
 
 
 ====== Route 53 – Health Checks ======
+
+HTTP Health Checks are only for public resources
+
+Health Check => Automated DNS Failover:
+    1. Health checks that monitor an endpoint
+        (application, server, other AWS resource)
+    2. Health checks that monitor other health checks 
+        (Calculated Health Checks)
+    3. Health checks that monitor CloudWatch Alarms 
+        (full control !!) 
+        e.g., 
+            throttles of DynamoDB, alarms on RDS, custom metrics,
+            … 
+        (helpful for private resources)
+
+Health Checks are integrated with CW metrics
 ----
 image::https://user-images.githubusercontent.com/35751560/170842781-851c6ce2-85af-4751-b922-057bed9f6d00.png[]
 ----
-HTTP Health Checks are only for public
-resources
-Health Check => Automated DNS Failover:
-1. Health checks that monitor an endpoint
-(application, server, other AWS resource)
-2. Health checks that monitor other health
-checks (Calculated Health Checks)
-3. Health checks that monitor CloudWatch
-Alarms (full control !!) – e.g., throttles of
-DynamoDB, alarms on RDS, custom metrics,
-… (helpful for private resources)
-Health Checks are integrated with CW
-metrics
-
-
-
 ====== Route 53 – Calculated Health Checks ======
+
+Combine the results of multiple Health Checks into a single Health Check
+
+You can use OR, AND, or NOT
+
+Can monitor up to 256 Child Health Checks
+
+Specify how many of the health checks need to pass to make the parent pass
+
+Usage: 
+    perform maintenance to your website without causing all health checks to fail
 ----
 image::https://user-images.githubusercontent.com/35751560/170842798-33f974af-3c95-4aac-9038-8e0d654eafc7.png[]
 ----
-Combine the results of multiple Health
-Checks into a single Health Check
-You can use OR, AND, or NOT
-Can monitor up to 256 Child Health Checks
-Specify how many of the health checks need
-to pass to make the parent pass
-Usage: perform maintenance to your website
-without causing all health checks to fail
+====== Health Checks – Monitor an Endpoint ======
+
+About 15 global health checkers will check the endpoint health
+
+Health Checks pass only when 
+    the endpoint responds with the 2xx and 3xx status codes
+
+Health Checks can be setup to pass / fail 
+    based on the text in the first 5120 bytes of the response
+
+    * ofen coming up in the exam 
+        you can have some specific text in response 
+        to control the health check pass or not
+----
+image::https://user-images.githubusercontent.com/35751560/171096049-8a7fdcbf-8789-47ba-9468-a81e9b8c39b4.png[]
+----
+====== Health Checks – Private Hosted Zones ======
+
+Route 53 health checkers are outside the VPC
+
+means They can’t access private endpoints 
+    (private VPC or on-premises resource)
+
+instead , 
+    You can create a CloudWatch Metric and associate a CloudWatch Alarm
+    then create a Health Check that checks the alarm itself 
+----
+image::https://user-images.githubusercontent.com/35751560/171096552-0f1cc709-15ed-4924-abf6-3039fdee60a2.png[]
+----
+====== Health Checks Solution Architecture RDS multi-region failover =======
+
+so when RDS main had some problem 
+    -> it will be detected by <health-check>
+    -> the <health-check> is linked to a <CW-Alarm>
+    -> the <CW-Alarm> is linked to a <CW Event>
+    -> the <CW Event> will trigger a <lambda>
+        -> promote the read repilicas to main 
+        -> update DNS record on Route53 
+----
+image::https://user-images.githubusercontent.com/35751560/171097010-5e02f743-4d85-44b9-ace2-a5672fdf752d.png[]
 
 
+## 5-48-Route53-Resikvers&Hybrid DNS
+
+Page 262
 
 ----
-image::[]
-image::[]
-image::[]
-image::[]
-image::[]
-image::[]
-image::[]
-image::[]
+====== Route 53 – Hybrid DNS ======
+
+By default, Route53 Resolver automatically answers DNS queries for:
+    Local domain names for EC2 instances
+    Records in Private Hosted Zones
+    Records in public Name Servers
+
+Hybrid DNS resolving DNS queries between 
+    VPC (Route 53 Resolver) 
+    and your networks (other DNS Resolvers)
+
+Networks can be:
+    VPC itself / Peered VPC
+    on-premises Network 
+        (connected through Direct Connect or AWS VPN)
+----
+image::https://user-images.githubusercontent.com/35751560/171098178-71c00b04-b887-490d-9e16-5a564fcbe627.png[]
+----
+====== Route 53 – Resolver Endpoints ======
+
+Inbound Endpoint
+    DNS Resolvers on your network can forward DNS queries to Route53 Resolver
+    Allows your DNS Resolvers to resolve domain names for :
+        - AWS resources (e.g., EC2 instances)
+        - records in Route 53 Private Hosted Zones
+
+Outbound Endpoint
+    Route53 Resolver conditionally forwards DNS queries to your DNS Resolvers
+    Use <Resolver-Rules> to forward DNS queries to your DNS Resolvers
+
+Associated with one or more VPCs in the same AWS Region
+
+Create in two AZs for high availability
+
+Each Endpoint supports 10,000 queries per second per IP address
+
+
+
+====== Route 53 – Resolver Inbound Endpoints ======
+----
+image::https://user-images.githubusercontent.com/35751560/171101427-da3471ba-5cd9-421f-a3ef-96d5d5d86400.png[]
+----
+====== Route 53 – Resolver Outbound Endpoints ======
+----
+image::https://user-images.githubusercontent.com/35751560/171102983-e78a3a66-4351-4fb0-bf2c-e03b373d5a63.png[]
+----
+====== Route 53 – Resolver Rules ======
+
+Control which DNS queries are forwarded to DNS Resolvers on your network
+
+Conditional Forwarding Rules (Forwarding Rules)
+    Forward DNS queries for a specified domain and all its subdomains to target IP addresses
+
+System Rules
+    Selectively overriding the behavior defined in Forwarding Rules 
+    e.g.
+        don’t forward DNS queries for a subdomain [acme.example.com]
+
+Auto-defined System Rules
+    Defines how DNS queries for selected domains are resolved 
+    e.g.
+        AWS internal domain names, Privated Hosted Zones
+
+If multiple rules matched, Route 53 Resolver chooses the most specific match
+----
+image::https://user-images.githubusercontent.com/35751560/171104786-818fafa4-628d-47b7-bd15-a77b931f9a36.png[]

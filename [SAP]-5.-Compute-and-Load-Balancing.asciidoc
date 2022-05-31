@@ -1,7 +1,7 @@
 
 ## 5-43-API-Gateway-part1
 
-### API Gateway – Overview
+###  ====== API Gateway – Overview ======
 
 Page. 224
 
@@ -29,7 +29,7 @@ Limits to know:
     10 MB max payload size
 ----
 
-### Deployment Stages
+###  ====== Deployment Stages ======
 ----
 API changes are deployed to “Stages” (as many as you want)
 
@@ -40,7 +40,7 @@ Stages can be rolled back as a history of deployments is kept
 
 
 
-### Integrations
+###  ====== Integrations ======
 ----
 HTTP
     Expose HTTP endpoints in the backend
@@ -75,7 +75,7 @@ AWS Service
 
 
 
-### Solution Architecture Discussion : API Gateway in front of S3 
+###  ====== Solution Architecture Discussion : API Gateway in front of S3 ======
 
 ----
 You will be impacted by the 10 MB payload size limit for below Architecture
@@ -89,7 +89,7 @@ better Architecture:
 image::https://user-images.githubusercontent.com/35751560/170475908-72d29eed-cada-4620-a76b-90009be9446e.png[]
 
 
-### Endpoint Types 
+###  ====== Endpoint Types ======
 ----
 Edge-Optimized (default): 
     For global clients
@@ -108,7 +108,7 @@ Private:
 ----
 
 
-### Caching API responses
+###  ====== Caching API responses ======
 ----
 Caching reduces the number of calls made to the backend
 
@@ -132,8 +132,8 @@ Cache capacity between 0.5GB to 237GB
 
 
 
-### API Gateway - Errors
-----
+###  ====== API Gateway - Errors ======
+---- 
 4xx means Client errors
     400: Bad Request
     403: Access Denied,WAF filtered
@@ -150,7 +150,7 @@ Cache capacity between 0.5GB to 237GB
             API Gateway requests time out after 29 second maximum
 ----
 
-### API Gateway – Security 
+###  ====== API Gateway – Security ======
 ----
 Load SSL certificates and use Route53 to define a CNAME
 
@@ -167,7 +167,7 @@ CORS (Cross-origin resource sharing):
 ----
 
 
-### API Gateway – Authentication
+###  ====== API Gateway – Authentication ======
 ----
 IAM based access (AWS_IAM)
     Good for providing access within your infrastructure
@@ -184,7 +184,7 @@ Cognito User Pools
 image::https://user-images.githubusercontent.com/35751560/170841815-64eef9ae-457f-467d-9ff5-9b29c38d7ed2.png[]
 
 
-### API Gateway – Logging, Monitoring, Tracing
+###  ====== API Gateway – Logging, Monitoring, Tracing ======
 ----
 CloudWatch Logs:
     Enable CloudWatch logging at the Stage level (with Log Level – ERROR, INFO)
@@ -204,7 +204,7 @@ X-Ray:
 ## 5-44-API-Gateway-part2
 Page. 234
 
-### API Gateway – Usage Plans & API Keys
+###  ====== API Gateway – Usage Plans & API Keys ======
 
 ----
 If you want to make an API available as an offering ($) to your customers
@@ -224,8 +224,8 @@ API Keys:
 
 ----
 
-### API Gateway – WebSocket API – Overview
-----
+###  ====== API Gateway – WebSocket API – Overview ======
+---- 
 What’s WebSocket?
     Two-way interactive communication between a user’s browser and a server
     Server can push information to the client
@@ -241,7 +241,7 @@ Works with AWS Services (Lambda, DynamoDB) or HTTP endpoints
 image::https://user-images.githubusercontent.com/35751560/170842117-8eb8c6a9-35a3-442d-b5a2-6f9a4b03e05f.png[]
 
 
-### Server to Client Messaging @connections used for replies to clients
+###  ====== Server to Client Messaging @connections used for replies to clients ======
 
 image::https://user-images.githubusercontent.com/35751560/170842320-45070770-6d67-4804-9ecd-e30292f88ef8.png[]
 
@@ -250,7 +250,7 @@ image::https://user-images.githubusercontent.com/35751560/170842320-45070770-6d6
 ## 5-45-AWS-AppSync
 Page. 237
 
-### AWS AppSync - Overview
+###  ====== AWS AppSync - Overview ======
 ----
 AppSync is a managed service that uses GraphQL
 
@@ -272,7 +272,7 @@ For mobile apps:
 It all starts with uploading one GraphQL schema
 ----
 
-### AppSync Diagram
+###  ====== AppSync Diagram ======
 
 image::https://user-images.githubusercontent.com/35751560/170842499-59331e94-7e0f-4683-866a-cfdea49a23ab.png[]
 
@@ -281,8 +281,7 @@ image::https://user-images.githubusercontent.com/35751560/170842499-59331e94-7e0
 
 Page 239
 
-### Route 53 – Record Types
-
+###  ====== Route 53 – Record Types ======
 ----
 A 
     – maps a hostname to IPv4
@@ -301,12 +300,12 @@ NS
     Control how traffic is routed for a domain
 ----
 
-### Route 53 – Diagram for A record
+###  ====== Route 53 – Diagram for A record ======
 
 image::https://user-images.githubusercontent.com/35751560/170842549-ea3ee32e-9cd6-4252-b3cf-a05753b63bfd.png[]
 
 
-### Route 53 – CNAME vs.Alias
+###  ====== Route 53 – CNAME vs.Alias ======
 ----
 AWS Resources 
     (Load Balancer, CloudFront...) expose an AWS hostname:
@@ -327,7 +326,7 @@ Alias:
     Free of charge
     Native health check
 ----
-### Route 53 – Alias Records Targets
+###  ====== Route 53 – Alias Records Targets ======
 
 ----
 Elastic Load Balancers
@@ -342,7 +341,7 @@ Route 53 record in the same hosted zone
 *You cannot set an ALIAS record for an EC2 DNS name
 ----
 
-### Route 53 – Records TTL (Time To Live)
+###  ====== Route 53 – Records TTL (Time To Live) ======
 
 image::https://user-images.githubusercontent.com/35751560/170842585-c11e3bfe-63af-41ea-bb85-c0c55ae1f1a0.png[]
 
@@ -361,7 +360,7 @@ record
 
 ----
 
-### Routing Policies – Simple
+###  ====== Routing Policies – Simple ======
 image::https://user-images.githubusercontent.com/35751560/170842599-c11282b6-2e7c-430e-a4d5-977a66366a7b.png[]
 
 Typically, route traffic to a single
@@ -376,7 +375,7 @@ random one is chosen by the client
 
 
 
-### Routing Policies – Weighted
+###  ====== Routing Policies – Weighted ======
 image::https://user-images.githubusercontent.com/35751560/170842621-235578a9-a307-4915-8d16-2f5045ba43ff.png[]
 Control the % of the requests that go to
 each specific resource
@@ -387,7 +386,7 @@ testing new application versions…
 
 
 
-### Routing Policies – Latency -based
+###  ====== Routing Policies – Latency -based ======
 
 Redirect to the resource that
 has the least latency close to us
@@ -406,11 +405,11 @@ capability)
 image::https://user-images.githubusercontent.com/35751560/170842631-58f8f891-b97a-4070-85ba-b420d4246c70.png[]
 
 
-### Routing Policies – Failover (Active-Passive)
+###  ====== Routing Policies – Failover (Active-Passive) ======
 image::https://user-images.githubusercontent.com/35751560/170842666-fc66d3e8-5bd7-4448-bad7-e8136e8d0316.png[]
 
 
-### Routing Policies – Geolocation
+###  ====== Routing Policies – Geolocation ======
 image::https://user-images.githubusercontent.com/35751560/170842694-5a77986d-2203-442c-ba56-c916639fe353.png[]
 
 Different from Latency-based!
@@ -425,7 +424,7 @@ content distribution, load balancing, …
 Can be associated with Health Checks
 
 
-### Routing Policies – Geoproximity
+###  ====== Routing Policies – Geoproximity ======
 
 Route traffic to your resources based on the geographic location of users and
 resources
@@ -446,7 +445,7 @@ image::https://user-images.githubusercontent.com/35751560/170842712-2b72da89-484
 image::https://user-images.githubusercontent.com/35751560/170842715-d95de006-2eac-435d-a66a-97043fd7734a.png[]
 
 
-### Route 53–Traffic flow
+###  ====== Route 53–Traffic flow ======
 
 image::https://user-images.githubusercontent.com/35751560/170842731-8f7b15dd-b03c-4017-b380-4d9ad32bf144.png[]
 
@@ -462,7 +461,7 @@ names)
 Supports versioning
 
 
-### Routing Policies – Multi-Value
+###  ====== Routing Policies – Multi-Value ====== 
 Use when routing traffic to multiple resources
 Route 53 return multiple values/resources
 Can be associated with Health Checks (return only values for healthy resources)
@@ -473,7 +472,7 @@ Multi-Value is not a substitute for having an ELB
 image::https://user-images.githubusercontent.com/35751560/170842743-0c3abf2f-8d96-4039-9166-b06041e45dc2.png[]
 
 
-### Route 53 – Hosted Zones
+###  ====== Route 53 – Hosted Zones ======
 A container for records that define how to route traffic to a domain and
 its subdomains
 Public Hosted Zones – contains records that specify how to route
@@ -486,12 +485,12 @@ application1.company.internal
 
 
 
-### Route 53 – Public vs. Private Hosted Zones
-
+###  ====== Route 53 – Public vs. Private Hosted Zones ======
+ 
 image::https://user-images.githubusercontent.com/35751560/170842762-7d2f065a-5555-44e0-835b-3b0b64e5c6c9.png[]
 
 
-### Route 53 – Good to Know
+###  ====== Route 53 – Good to Know ======
 For internal private DNS (Private Hosted Zone), you must enable the VPC
 settings enableDnsHostnames and enableDnsSupport
 DNS Security Extensions (DNSSEC)
@@ -503,7 +502,7 @@ Route 53 with 3rd Registrar
 You can buy the domain out of AWS and use Route 53 as the DNS provider
 Update the NS records on the 3rd party Registrar
 
-### Route 53 – Health Checks
+###  ====== Route 53 – Health Checks ======
 
 image::https://user-images.githubusercontent.com/35751560/170842781-851c6ce2-85af-4751-b922-057bed9f6d00.png[]
 
@@ -522,7 +521,7 @@ Health Checks are integrated with CW
 metrics
 
 
-### Route 53 – Calculated Health Checks
+###  ====== Route 53 – Calculated Health Checks ======
 
 image::https://user-images.githubusercontent.com/35751560/170842798-33f974af-3c95-4aac-9038-8e0d654eafc7.png[]
 

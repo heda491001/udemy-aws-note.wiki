@@ -673,3 +673,216 @@ Auto-defined System Rules
 If multiple rules matched, Route 53 Resolver chooses the most specific match
 ----
 image::https://user-images.githubusercontent.com/35751560/171104786-818fafa4-628d-47b7-bd15-a77b931f9a36.png[]
+
+
+
+
+## 5-49-AWS Clobal Accelerator
+page 267
+----
+====== AWS Global Accelerator ======
+
+Leverage the AWS internal network to route to your application
+
+2 Anycast IP are created for your application
+
+The Anycast IP send traffic directly to Edge Locations
+
+The Edge locations send the traffic to your application
+----
+image::https://user-images.githubusercontent.com/35751560/171105977-c7d4afe5-4d9a-4b4f-913f-c3000a68ac15.png[]
+
+
+----
+====== AWS Global Accelerator ======
+
+Works with Elastic IP, EC2 instances, ALB, NLB, public or private
+
+Supports Client IP Address Preservation except for NLBs and EIPs endpoints
+
+Consistent Performance
+    Intelligent routing to lowest latency and fast regional failover
+    No issue with client cache 
+        (because the IP doesn’t change)
+    Internal AWS network
+
+Health Checks
+    Global Accelerator performs a health check of your applications
+    Helps make your application global 
+        (failover less than 1 minute for unhealthy)
+    Great for disaster recovery 
+        (thanks to the health checks)
+
+Security
+    only 2 external IP need to be whitelisted
+    DDoS protection thanks to AWS Shield
+
+
+
+
+====== AWS Global Accelerator vs CloudFront ======
+
+They both use the AWS global network and its edge locations around the world
+
+Both services integrate with AWS Shield for DDoS protection.
+
+* differences 
+
+CloudFront
+    Improves performance for both cacheable content 
+        (such as images and videos)
+    Dynamic content 
+        (such as API acceleration and dynamic site delivery)
+    Content is served at the edge
+
+Global Accelerator
+    Improves performance for a wide range of applications over TCP or UDP
+    Proxying packets at the edge to applications running in one or more AWS Regions.
+    Good fit for non-HTTP use cases, such as gaming (UDP), IoT (MQTT), or Voice over IP
+    Good for HTTP use cases that require static IP addresses
+    Good for HTTP use cases that required deterministic, fast regional failover
+
+----
+
+## 5-50-Solution Architecture Comparisons
+page 270
+
+----
+====== Solution Architecture Comparisons ======
+
+* so we learned lots of architecture for webservices running on aws
+  this session is a quick go over , 
+  and comparisions at web+app level
+  including :
+
+- EC2 on its own with Elastic IP 
+- EC2 with Route53 
+- ALB + ASG 
+- ALB + ECS on EC2 
+- ALB + ECS on Fargate 
+- ALB + Lambda 
+- API Gateway + Lambda 
+- API Gateway + AWS Service 
+- API Gateway + HTTP backend (ex: ALB)
+
+
+
+
+====== EC2 with Elastic IP ======
+
+- Quick failover
+- The client should not see the change happen
+- Helpful if the client needs to resolve by static Public IP address
+- Does not scale
+- Cheap
+----
+image::https://user-images.githubusercontent.com/35751560/171109023-952ce2e5-b97c-4b33-bc92-8db74385e48b.png[]
+
+
+
+----
+====== Stateless web app - scaling horizontally ======
+
+- “DNS-based load balancing”
+- Ability to use multiple instances
+- Route53 TTL implies client may get outdated information
+- Clients must have logic to deal with hostname resolution failures
+-  Adding an instance may not receive full traffic right away due to DNS TTL
+----
+image::https://user-images.githubusercontent.com/35751560/171109117-d9b80694-1044-4347-aaa9-a9deb6f7763d.png[]
+
+
+----
+====== ALB + ASG ======
+
+- Scales well, classic architecture 
+- New instances are in service right away. 
+- Users are not sent to instances that are out-of-service
+- Time to scale is slow 
+    (EC2 instance startup + bootstrap)
+    (maybe need 2~5mins)
+    AMI can help to improve scale speed
+- ALB is elastic but can’t handle sudden, huge peak of demand  
+    (pre-warm)
+- Could lose a few requests if instances are overloaded
+- CloudWatch used for scaling 
+- Cross-Zone balancing for even traffic distribution 
+- Target utilization should be between 40% and 70%
+----
+image::https://user-images.githubusercontent.com/35751560/171109354-b1755403-7b8f-4e73-9ef9-07e13f704f5e.png[]
+----
+
+====== ALB + ECS on EC2 (backed by ASG) ======
+
+- Same properties as ALB + ASG
+- Application is run on Docker
+- ASG + ECS allows to have dynamic port mappings
+- Tough to orchestrate ECS service auto-scaling + ASG auto-scaling
+----
+image::https://user-images.githubusercontent.com/35751560/171124310-e96d133e-b996-42ca-b102-8297dac27792.png[]
+
+
+
+
+
+----
+====== ALB + ECS on Fargate ======
+
+- Application is run on Docker
+- Service Auto Scaling is easy 
+- Time to be in-service is quick 
+    (no need to launch an EC2 instance in advance)
+- Still limited by the ALB in case of sudden peaks
+- <serverless> application tier <managed> load balancer
+----
+image::https://user-images.githubusercontent.com/35751560/171125409-a8c7531b-7419-4858-9b22-bdc7540dae72.png[]
+
+
+
+
+----
+====== ALB + Lambda ======
+
+- Limited to Lambda’s runtimes 
+- Seamless scaling thanks to Lambda
+- Simple way to expose Lambda functions 
+    as HTTP/S 
+    but without all the features from API Gateway
+- Can combine with WAF
+    (Web Application Firewall)
+- Good for hybrid microservices
+- Example: 
+    use ECS for some requests, use Lambda for others
+----
+image::https://user-images.githubusercontent.com/35751560/171125781-9af08333-d51e-4ba9-b5ca-ccdf89d60c5c.png[]
+
+
+
+
+----
+====== API Gateway + AWS Service (as a proxy) ======
+
+- Lower latency, cheaper
+- Not using Lambda concurrent capacity, no custom code
+- Expose AWS APIs securely through API Gateway
+- SQS, SNS, Step Functions…
+- Remember API Gateway has a payload limit of 10 MB 
+    (can be a problem for S3 proxy)
+----
+image::https://user-images.githubusercontent.com/35751560/171126059-b742e4ab-7fb8-4c03-bd99-f2b3045dcaad.png[]
+
+
+
+----
+====== API Gateway + HTTP backend (ex: ALB) ======
+
+- Use API Gateway features on top of custom HTTP backend
+    (authentication, rate control, API keys, caching…)
+- Can connect to…
+    on-premises service
+    Application Load Balancer
+    3rd party HTTP service
+----
+image::https://user-images.githubusercontent.com/35751560/171126424-ff47b54f-5544-4ed2-9ee8-79c414d2fbd3.png[]
+
+

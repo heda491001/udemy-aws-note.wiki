@@ -189,29 +189,275 @@ Throughput mode
 
 
 ----
-====== Solution ======
+====== EFS – Storage Classes ======
+
+Storage Tiers 
+    (lifecycle management feature – move file after N days)
+    Standard: 
+        for frequently accessed files 
+    Infrequent access (EFS-IA): 
+        cost to retrieve files, lower price to store. 
+        Enable EFS -IA with a Lifecycle Policy
+
+Availability and durability 
+    Regional: 
+        Multi-AZ, great for prod 
+    One Zone: 
+        One AZ, great for dev, 
+        backup enabled by default, 
+        compatible with IA (EFS One Zone -IA)
 ----
-image::[]
+image::https://user-images.githubusercontent.com/35751560/171565543-a4cac07b-faa4-431e-9cca-ca6d10f7648d.png[]
 
 ----
-====== Solution ======
+====== EFS - On-premises & VPC Peering ======
 ----
-image::[]
+image::https://user-images.githubusercontent.com/35751560/171565656-eefe8671-edf8-4316-b3c5-edd34601f3ae.png[]
 
 ----
-====== Solution ======
+====== EFS – Access Points ======
+
+Easily manage applications access to NFS environments
+
+Enforce a POSIX user and group to use when accessing the file system
+
+Restrict access to a directory within the file system and optionally specify a different root directory
+
+Can restrict access from NFS clients using IAM policies
 ----
-image::[]
+image::https://user-images.githubusercontent.com/35751560/171565904-05f42f21-7d8b-43a5-b18c-d94b569a1003.png[]
 
 ----
-====== Solution ======
+====== EFS – File System Policies ======
+
+Resource-based policy to control access to EFS File Systems 
+    (same as S3 bucket policy)
+
+By default, it grants full access to all clients
+
+
 ----
-image::[]
+image::https://user-images.githubusercontent.com/35751560/171566055-5078c468-3f88-4f8a-b0b5-48b57070c836.png[]
 
 
 
 ## 6-53-Amazon S3
+page 295
+
+----
+====== S3 – Overview ======
+
+- Object storage, serverless, unlimited storage, pay-as-you-go
+- Good to store static content 
+    (image, video files) 
+- Access objects by key, no indexing facility
+- Not a filesystem, cannot be mounted natively on EC2 
+
+Anti patterns: 
+    - Lots of small files 
+    - POSIX file system (use EFS instead), file locks 
+    - Search features, queries, rapidly changing data 
+    - Website with dynamic content
+
+----
+
+
+
+
+----
+====== S3 Storage Classes Comparison ======
+
+You can transition objects between tiers (or delete) using S3 Lifecycle Policies
+
+https://aws.amazon.com/s3/storage-classes/
+
+----
+image::https://user-images.githubusercontent.com/35751560/171572225-80a8e89d-62ac-454a-8fbd-e41bd60d6938.png[]
+
+
+
+
+
+----
+====== S3 – Replication ======
+
+2 types 
+    - Cross Region Replication (CRR)
+    - Same Region Replication (SRR)
+
+Combine with Lifecycle Policies
+
+Helpful 
+    - to reduce latency
+    - for disaster recovery
+    - for security
+
+S3 bucket versioning must be enabled
+
+----
+image::https://user-images.githubusercontent.com/35751560/171572951-b081b053-2d1e-4b2e-8def-78e3773e701e.png[]
+
+
+----
+====== S3 Event Notifications ======
+
+such as
+    S3:ObjectCreated
+    S3:ObjectRemoved
+    S3:ObjectRestore
+    S3:Replication
+    ......
+
+Object name filtering possible (*.jpg)
+
+Use case: 
+    generate thumbnails of images uploaded to S3
+
+Can create as many “S3 events” as desired
+
+speed
+    typically deliver events in seconds 
+    but can sometimes take a minute or longer
+    
+----
+image::https://user-images.githubusercontent.com/35751560/171573547-1ba6f7ff-38bb-43ca-aa64-d86350c458d9.png[]
+
+
+----
+====== S3 Event Notifications with Amazon EventBridge ======
+
+Advanced filtering options with JSON rules 
+    (metadata, object size, name...)
+
+Multiple Destinations 
+    – ex Step Functions, Kinesis Streams / Firehose…
+
+EventBridge Capabilities 
+    Archive, Replay Events, Reliable delivery
+----
+image::https://user-images.githubusercontent.com/35751560/171573687-4887e0ac-86a6-4ab7-9251-0d88dfa1efef.png[]
+
+
+
+
+
+----
+====== S3 – Baseline Performance ======
+
+Amazon S3 
+    automatically scales to high request rates, 
+    latency 100-200 ms
+
+Aplication can achieve
+    at least 
+    - 3,500 PUT/COPY/POST/DELETE 
+    - 5,500 GET/HEAD requests 
+    per second per prefix in a bucket.
+
+There are no limits to the number of prefixes in a bucket.
+
+Example (object path => prefix):
+    bucket/folder1/sub1/file => /folder1/sub1/
+    bucket/folder1/sub2/file => /folder1/sub2/
+    bucket/1/file => /1/
+    bucket/2/file => /2/
+    
+    * so for above example
+        If you spread reads across all four prefixes evenly, 
+        you can achieve 22,000 requests per second for GET and HEAD
+----
+
+
+
+
+----
+====== S3 Performance ======
+
+Multi-Part upload:
+    * literally means 
+        - divide big file in parts
+        - upload parallelly
+    recommended for files > 100MB, must use for files > 5GB
+    Can help parallelize uploads (speed up transfers)
+
+S3 Transfer Acceleration
+    Increase transfer speed by 
+        transferring file to an AWS edge location 
+        which will forward the data to the S3 bucket in the target region
+    Compatible with multi-part upload
+
+----
+image::https://user-images.githubusercontent.com/35751560/171576328-0c7dc012-a37a-496c-8c2b-300dec7baa28.png[]
+
+
+----
+====== S3 Performance – S3 Byte-Range Fetches ======
+
+Parallelize GETs by requesting specific byte ranges
+
+Better resilience in case of failures
+
+----
+image::https://user-images.githubusercontent.com/35751560/171577721-adbcc564-7cbf-457e-be38-6e01f3d29759.png[]
+
+
+----
+====== S3 Multi-Part Upload – Remove Incomplete Parts ======
+----
+image::https://user-images.githubusercontent.com/35751560/171577836-a5553e42-5f68-4bd1-b359-b31a3c921846.png[]
+
+
+----
+====== S3 Select & Glacier Select ======
+
+Retrieve less data using SQL by performing server side filtering
+
+Can filter by rows & columns (simple SQL statements)
+
+Less network transfer, less CPU cost client-side
+
+https://aws.amazon.com/blogs/aws/s3-glacier-select/
+----
+image::https://user-images.githubusercontent.com/35751560/171578016-8e966c79-e950-4782-bf2c-0dc9f847fd39.png[]
+
+
 ## 6-54-S3 Solution Architecture
+page 305
+
+
+----
+====== Solution ======
+----
+image::[]
+
+
+----
+====== Solution ======
+----
+image::[]
+
+
+----
+====== Solution ======
+----
+image::[]
+
+
+----
+====== Solution ======
+----
+image::[]
+
+
+----
+====== Solution ======
+----
+image::[]
+
+
+
+
+
 ## 6-55-Amazon FSx
 ## 6-56-AWS DataSync
 ## 6-57-AWS Transfer Family

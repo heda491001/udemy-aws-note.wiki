@@ -22,12 +22,194 @@ image::https://user-images.githubusercontent.com/35751560/171148663-dfb219c9-d0b
 
 
 ----
+====== EBS Volume Types ======
+
+EBS Volumes come in 6 types
+    gp2 / gp3 (SSD): 
+        General purpose SSD volume that balances price and performance for a wide variety of workloads
+    io1 / io2 (SSD) / io2 Block Express: 
+        Highest-performance SSD volume for mission- critical low-latency or high-throughput workloads
+    st1 (HDD): 
+        Low cost HDD volume designed for frequently accessed, throughput- intensive workloads
+    sc1 (HDD): 
+        Lowest cost HDD volume designed for less frequently accessed workloads
+
+EBS Volumes are characterized in Size | Throughput | IOPS (I/O Ops Per Sec)
+
+When in doubt always consult the AWS documentation – it’s good!
+
+Only gp2/gp3 and io1/io2 can be used as boot volumes
+----
+
+----
+====== EBS Snapshots ======
+
+Incremental 
+    – only backup changed blocks
+
+EBS backups use IO, 
+    so you shouldn’t run them while your application is handling a lot of traffic
+
+Snapshots will be stored in S3 
+    (but you won’t directly see them)
+
+Not necessary to detach volume to do snapshot, but recommended
+    if volume is actively used, the snapshots may get an inconsistent state
+
+Can copy snapshots across region
+    (for DR)
+
+Can make Image (AMI) from Snapshot
+
+EBS volumes restored by snapshots need to be pre-warmed 
+    (especially when snapshot is large)
+    * two ways
+    - use the Fast Snapshot Restore FSR feature 
+    - (old) fio/dd command within instance to read the entire volume 
+
+Snapshots can be automated using Amazon Data Lifecycle Manager
+----
+
+
+----
+====== EBS Multi-Attach – io1/io2 family ======
+
+Attach the same EBS volume to multiple EC2 instances in the same AZ
+
+Each instance has full read & write permissions to the volume
+
+Use case:
+    Achieve higher application availability in clustered Linux applications (ex: Teradata)
+    Applications must manage concurrent write operations
+
+Must use a file system that’s cluster-aware (not XFS, EX4, etc…) 
+----
+
+----
+====== Local EC2 Instance Store ======
+
+- Physical disk attached to the physical server where your EC2 is
+- Very High IOPS (because physical) 
+- Disks up to 7.5 TiB (can change over time), stripped to reach 60 TiB (can change over time…)
+- Block Storage 
+    (just like EBS) 
+- Cannot be increased in size 
+- Risk of data loss if hardware fails
+----
+image::https://user-images.githubusercontent.com/35751560/171527608-39fa817b-d97e-4bf3-a341-912624cfdb82.png[]
+
+
+----
+====== Instance Store vs EBS ======
+
+Instance store is physically attached to the machine (ephemeral storage)
+
+EBS is a network drive (persistent)
+
+Pros:
+    Better I/O performance 
+        max IOPS 
+            * instance store : 2 million random read / 1.6 million write 
+            gp2 : 16000
+            io1 : 64000
+            io2Block Express : 256000
+    Good for buffer / cache / scratch data / temporary content
+    Data survives reboots
+Cons:
+    On stop or termination, the instance store is lost
+    You can’t resize the instance store
+    Backups must be operated by the user
+----
+
+
+## 6-52-EFS
+page 288
+
+----
+====== EFS – Elastic File System ======
+
+Managed NFS (network file system) that can be mounted on many EC2
+
+EFS works with EC2 instances in multi-AZ, & on–premises (DX & VPN)
+
+Highly available, scalable, expensive (3 x gp2), pay per GB used
+
+----
+image::https://user-images.githubusercontent.com/35751560/171527953-ecb6e1d9-2b0e-4069-a937-468efe71dc4d.png[]
+
+----
+====== EFS – Elastic File System ======
+
+Use cases: 
+    content management, 
+    web serving, 
+    data sharing, 
+    WordPress...
+
+Compatible with Linux based AMI (not Windows), 
+    POSIX-compliant
+
+Uses NFSv4.1 protocol
+
+Uses security group to control access to EFS
+
+Encryption at rest using KMS
+
+Can only attach to [one VPC], create [one ENI] (mount target) per AZ
+
+POSIX file system (~Linux) that has a standard file API
+
+File system scales automatically, pay-per-use, no capacity planning
+----
+
+----
+====== EFS – Performance & Storage Classes ======
+
+EFS Scale
+    1000s of concurrent NFS clients, 10 GB+ /s throughput
+    Grow to Petabyte-scale network file system, automatically
+
+Performance mode 
+    * set at EFS creation time
+    General purpose (default): 
+        latency-sensitive use cases (web server, CMS, etc…)
+    Max I/O 
+        higher latency, throughput, highly parallel 
+            (big data, media processing)
+
+Throughput mode
+    Bursting 
+        (1 TB = 50MiB/s + burst of up to 100MiB/s)
+    Provisioned: 
+        set your throughput regardless of storage size
+            ex: 1 GiB/s for 1 TB storage
+
+----
+
+
+
+----
+====== Solution ======
+----
+image::[]
+
+----
+====== Solution ======
+----
+image::[]
+
+----
+====== Solution ======
+----
+image::[]
+
+----
 ====== Solution ======
 ----
 image::[]
 
 
-## 6-52-EFS
+
 ## 6-53-Amazon S3
 ## 6-54-S3 Solution Architecture
 ## 6-55-Amazon FSx

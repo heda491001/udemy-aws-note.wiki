@@ -1,0 +1,66 @@
+
+## 6-51-ESB & Local Instance Store
+page 282
+
+
+----
+====== EBS ======
+
+Network drive you attach to ONE instance only
+
+Linked to a specific availability zone 
+    (transfer: snapshot => restore)
+
+Volumes can be resized 
+
+choose an instance type that is EBS  optimized to enjoy maximum throughput
+
+----
+image::https://user-images.githubusercontent.com/35751560/171148663-dfb219c9-d0b0-4f1a-a2d2-b458efaeed9c.png[]
+
+
+
+
+----
+====== Solution ======
+----
+image::[]
+
+
+## 6-52-EFS
+## 6-53-Amazon S3
+## 6-54-S3 Solution Architecture
+## 6-55-Amazon FSx
+## 6-56-AWS DataSync
+## 6-57-AWS Transfer Family
+
+----
+====== Solution ======
+----
+image::[]
+
+
+----
+====== Solution ======
+----
+image::[]
+
+
+----
+====== Solution ======
+----
+image::[]
+
+
+----
+====== Solution ======
+----
+image::[]
+
+
+----
+====== Solution ======
+----
+image::[]
+
+

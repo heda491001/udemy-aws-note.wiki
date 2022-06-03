@@ -603,6 +603,7 @@ Can synchronize to:
         (any storage classes – including Glacier), 
     - EFS
     - FSx for Windows
+        (Windows, Lustre , ...)
 
 Move data from your NAS or file system via NFS or SMB
 

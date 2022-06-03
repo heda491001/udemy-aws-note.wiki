@@ -1,0 +1,104 @@
+
+## 13-98-Cost Allocation Tags
+## 13-99-AWS Tag Editor
+## 13-100-Trusted Advisor
+## 13-101-EC2 Launch Types & Savings Plan
+## 13-102-S3 Cost Savings
+## 13-103-S3 Storage Classes - Reminder
+## 13-104-AWS Budgets & Cost Explorer
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+

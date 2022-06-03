@@ -1,0 +1,114 @@
+
+
+## 16-124-Other Services
+## 16-125-CICD
+## 16-126-CloudSearch
+## 16-127-Alexa for Business, Lex & Connect
+## 16-128-AWS Rekognition
+## 16-129-Kinesis Video Streams
+## 16-130-AWS WorkSpaces & Amazon AppStream 2.0
+## 16-131-Amazon Mechanical Turk
+## 16-132-AWS Device Farm
+## 16-133-Amazon Macie
+## 16-134-Amazon Transcribe
+## 16-135-Amazon WorkDocs
+## 16-136-Other Services Summary
+
+
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+

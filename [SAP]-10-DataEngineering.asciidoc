@@ -1,0 +1,110 @@
+
+## 10-75-Kinesis Data Streams
+## 10-76-Kinesis Data Firehose
+## 10-77-Kinesis Data Analytics
+## 10-78-Streaming Architectures
+## 10-79-AWS Batch
+## 10-80-Amazon EMR
+## 10-81-Running Jobs on AWS
+## 10-82-AWS Glue
+## 10-83-Redshift
+## 10-84-Amazon DocumentDB
+## 10-85-Athena & Quicksight
+## 10-86-Big Data Architecture
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+

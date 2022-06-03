@@ -1,0 +1,106 @@
+
+## 12-89-Elastic Beanstalk
+## 12-90-OpsWorks
+## 12-91-CodeDeploy
+## 12-92-CloudFormation
+## 12-93-Service Catalog
+## 12-94-SAM - Serverless Application Model
+## 12-95-AWS CDK - Cloud Development Kit
+## 12-96-Deployment Comparisons
+## 12-97-AWS Systems Manager - SSM
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+

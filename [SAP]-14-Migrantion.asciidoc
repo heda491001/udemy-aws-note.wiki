@@ -1,0 +1,109 @@
+
+
+## 14-105-Cloud Migrations - The 6R
+## 14-106-Storage Gateway
+## 14-107-Snow Family
+## 14-108-Snow Family - Improving Performance
+## 14-109-AWS DMS - Database Migration Services
+## 14-110-AWS CART - Cloud Adoption Readiness Tool
+## 14-111-Disaster Recovery
+## 14-112-AWS FIS - Fault Injection Simulator
+## 14-113-VM Migrations Services
+
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+

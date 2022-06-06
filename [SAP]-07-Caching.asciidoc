@@ -386,7 +386,7 @@ image::https://user-images.githubusercontent.com/35751560/172113109-34c37368-b9d
 
 |CloudFront Triggers 
 |- Viewer Request/Response 
-|- Viewer Request/Response
+|- Viewer Request/Response +
 - Origin Request/Response
 
 |Isolation 
@@ -395,17 +395,17 @@ image::https://user-images.githubusercontent.com/35751560/172113109-34c37368-b9d
 
 |Max. Execution Time 
 | < 1 ms 
-| - 5 seconds (viewers triggers)
+| - 5 seconds (viewers triggers) +
 - 30 seconds (origin triggers)
 
 | Max. Memory 
 | 2 MB 
-| - 128 MB (viewer triggers)
+| - 128 MB (viewer triggers) +
 - 10 GB (origin triggers)
 
 |Total Package Size 
 |10 KB 
-|- 1 MB (viewer triggers)
+|- 1 MB (viewer triggers) +
 - 50 MB (origin triggers)
 
 |Network Access, File System Access 

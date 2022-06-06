@@ -292,8 +292,86 @@ You don’t have to manage any servers, deployed globally
 image::https://user-images.githubusercontent.com/35751560/172084491-f60d4ae4-8743-4f04-807b-ad938646fa16.png[]
 
 
+
 ----
-====== AAAAAA ======
+====== CloudFront – CloudFront Functions ======
+
+- Lightwight functions written in JavaScript
+- For high-scale, latency-sensitive CDN customizations
+- Sub-ms startup times, millions of requests/second
+- RuN at Edge Locations
+- Process-based isolation
+- Used to change Viewer requests and responses:
+    Viewer Request: 
+        after CloudFront receives a request from a viewer
+    Viewer Response: 
+        before CloudFront forwards the response to the viewer
+- Native feature of CloudFront 
+    (manage code entirely within CloudFront)
+
+
+[diagram]
+           Viewer                     Origin
+           Request                    Request  
+Client  ------------->  CloudFront  -----------> Origin  
+        <-------------              <-----------
+           Viewer                     Origin
+           response                   response
+----
+
+
+----
+====== CloudFront – Lambda@Edge ======
+
+- Lambda functions written in [NodeJS] or [Python]
+- Scales to 1000s of requests/second
+    * which is much less than the normal Lambda we have on  cloud
+- Runs at the nearest Regional Edge Cache
+- VM-based isolation
+- Used to change CloudFront requests and responses:
+    Viewer Request – after CloudFront receives a request from a viewer
+    Origin Request – before CloudFront forwards the request to the origin
+    Origin Response – after CloudFront receives the response from the origin
+    Viewer Response – before CloudFront forwards the response to the viewer
+  * every request/response part  
+- Author your functions in one AWS Region (us-east-1), then CloudFront replicates to its locations
+
+[diagram]
+           Viewer                     Origin
+           Request                    Request  
+Client  ------------->  CloudFront  -----------> Origin  
+        <-------------              <-----------
+           Viewer                     Origin
+           response                   response
+
+----
+
+
+ 
+----
+====== CloudFront Functions with Lambda@Edge ======
+
+CloudFront Functions and Lambda@Edge can be used together
+
+* NOTE: 
+    You can’t combine CloudFront Functions and Lambda@Edge
+    in viewer events (viewer request & viewer response)
+----
+image::https://user-images.githubusercontent.com/35751560/172112709-7e4aa94f-8c77-492c-9a8d-82de2c80cbbb.png[]
+
+
+----
+====== Using Lambda@Edge Only ======
+
+Use when you need some of the capabilities of Lambda@Edge 
+that aren’t available with CloudFront Functions 
+    (e.g., longer execution time, network access, …)
+----
+image::https://user-images.githubusercontent.com/35751560/172113109-34c37368-b9d1-4a8f-93d8-3fa5eea1f8ae.png[]
+
+
+----
+====== CloudFront Functions vs. Lambda@Edge ======
 
 
 ----
@@ -307,6 +385,13 @@ image::[]
 ----
 image::[]
 
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
 
 
 

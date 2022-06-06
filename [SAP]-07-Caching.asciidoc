@@ -373,28 +373,53 @@ image::https://user-images.githubusercontent.com/35751560/172113109-34c37368-b9d
 '''
     ====== CloudFront Functions vs. Lambda@Edge ======
 
+|===
+||CloudFront Functions|Lambda@Edge
 
+|Runtime Support 
+|JavaScript 
+|Node.js, Python
 
+|Execution Location 
+|Edge Locations 
+|Regional Edge Caches
 
+|CloudFront Triggers 
+|- Viewer Request/Response 
+|- Viewer Request/Response
+- Origin Request/Response
 
+|Isolation 
+|Process-based 
+|VM-based
 
-image::[]
+|Max. Execution Time 
+| < 1 ms 
+| - 5 seconds (viewers triggers)
+- 30 seconds (origin triggers)
 
+| Max. Memory 
+| 2 MB 
+| - 128 MB (viewer triggers)
+- 10 GB (origin triggers)
 
-----
-====== AAAAAA ======
+|Total Package Size 
+|10 KB 
+|- 1 MB (viewer triggers)
+- 50 MB (origin triggers)
 
+|Network Access, File System Access 
+|No 
+|Yes
 
-----
-image::[]
+|Access to the Request Body 
+|No 
+|Yes
 
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
+|Pricing 
+|Free tier available, 1/6th price of @Edge 
+|No free tier, charged per request & duration
+|===
 
 
 
@@ -402,98 +427,16 @@ image::[]
 ## 7-63-Amazon ElasticCache
 ## 7-64-Handing Extreme Rates
 
-----
-====== AAAAAA ======
 
+.テーブルタイトル
+|===
+|カラム名1 |カラム名2 |カラム名3 
 
-----
-image::[]
+|セル11
+|セル12
+|セル13
 
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
+|セル21
+|セル22
+|セル23
+|===

@@ -423,7 +423,7 @@ image::https://user-images.githubusercontent.com/35751560/172113109-34c37368-b9d
 
 '''
     ====== CloudFront Functions vs. Lambda@Edge – Use Cases ======
-    
+        --
     CloudFront Functions
         Cache key normalization
             Transform request attributes to create an optimal Cache Key
@@ -433,7 +433,7 @@ image::https://user-images.githubusercontent.com/35751560/172113109-34c37368-b9d
         URL rewrites or redirects
         Request authentication & authorization
             Create and validate user-generated tokens (e.g., JWT) to allow/deny requests
-    
+        --
     Lambda@Edge
         Longer execution time (several ms)
         Adjustable CPU or memory
@@ -441,6 +441,18 @@ image::https://user-images.githubusercontent.com/35751560/172113109-34c37368-b9d
             (e.g., AWS SDK to access other AWS services)
         Network access to use external services for processing
         File system access or access to the body of HTTP requests
+
+
+''''
+    ======= CloudFront Functions vs. Lambda@Edge – Authentication and Authorization =======
+
+|===
+
+|CloudFront Functions|
+| image::https://user-images.githubusercontent.com/35751560/172112709-7e4aa94f-8c77-492c-9a8d-82de2c80cbbb.png[]
+| image::https://user-images.githubusercontent.com/35751560/172118796-9da09d33-78f5-481f-84e5-801d7055df46.png[]1
+
+
 
 ## 7-62-CloudFront part5
 ## 7-63-Amazon ElasticCache

@@ -446,11 +446,24 @@ image::https://user-images.githubusercontent.com/35751560/172113109-34c37368-b9d
 ''''
     ======= CloudFront Functions vs. Lambda@Edge – Authentication and Authorization =======
 
-|===
+    CloudFront Functions
 
-|CloudFront Functions|
-| image::https://user-images.githubusercontent.com/35751560/172112709-7e4aa94f-8c77-492c-9a8d-82de2c80cbbb.png[]
-| image::https://user-images.githubusercontent.com/35751560/172118796-9da09d33-78f5-481f-84e5-801d7055df46.png[]1
+image::https://user-images.githubusercontent.com/35751560/172112709-7e4aa94f-8c77-492c-9a8d-82de2c80cbbb.png[CloudFront Functions]
+
+    Lambda@Edge
+
+image::https://user-images.githubusercontent.com/35751560/172119477-47f6a31b-b5a0-4b22-8e42-c94b5365061a.png[]
+
+
+''''
+ ====== Lambda@Edge: Loading content based on User-Agent ======
+
+image::https://user-images.githubusercontent.com/35751560/172119828-4f0b4dc8-574f-43a9-a6fe-ba3dddd16f4e.png[]
+
+''''
+    ====== Lambda@Edge – Global Application ======
+
+image::{https://user-images.githubusercontent.com/35751560/172119955-95255d38-6257-426c-b33a-cb5c109e18b9.png}[]
 
 
 

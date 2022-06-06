@@ -1,5 +1,25 @@
 # up load a image to github
 
+'''
+
+*strong*
+
+[.lead]
+lead line
+
+== text
+
+  asdasdasd +
+  asdasd +
+asdasd
+
+![image](https://user-images.githubusercontent.com/35751560/172113109-34c37368-b9d1-4a8f-93d8-3fa5eea1f8ae.png)
+++++
+
+![image](https://user-images.githubusercontent.com/35751560/172113109-34c37368-b9d1-4a8f-93d8-3fa5eea1f8ae.png)
+
+![image](https://user-images.githubusercontent.com/35751560/172112709-7e4aa94f-8c77-492c-9a8d-82de2c80cbbb.png)
+
 image::https://user-images.githubusercontent.com/35751560/170842320-45070770-6d67-4804-9ecd-e30292f88ef8.png[]
 ![image](https://user-images.githubusercontent.com/35751560/171096049-8a7fdcbf-8789-47ba-9468-a81e9b8c39b4.png)
 

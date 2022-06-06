@@ -370,11 +370,11 @@ that aren’t available with CloudFront Functions
 image::https://user-images.githubusercontent.com/35751560/172113109-34c37368-b9d1-4a8f-93d8-3fa5eea1f8ae.png[]
 
 
-----
-====== CloudFront Functions vs. Lambda@Edge ======
+'''
+ ====== CloudFront Functions vs. Lambda@Edge ======
 
 
-----
+
 image::[]
 
 

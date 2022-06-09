@@ -555,6 +555,7 @@ page 346
         optimizations, setup, configuration, 
         monitoring, failure recovery and backups
     - Using ElastiCache involves heavy application code changes
+    
 ''''
 
 ''''

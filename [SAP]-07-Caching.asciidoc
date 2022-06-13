@@ -546,6 +546,7 @@ page 346
 
     ====== Amazon ElastiCache Overview ====== 
     - The same way RDS is to get managed Relational Databases…
+
     - ElastiCache is to get managed Redis or Memcached
     - Caches are in-memory databases with really high performance, low latency
     - Helps reduce load off of databases for read intensive workloads
@@ -555,23 +556,59 @@ page 346
         optimizations, setup, configuration, 
         monitoring, failure recovery and backups
     - Using ElastiCache involves heavy application code changes
-    
-''''
 
 ''''
+
+    ====== ElastiCache Solution Architecture - DB Cache ====== 
+    - Applications queries ElastiCache
+      if not available, get from RDS and store in ElastiCache.
+    - Helps relieve load in RDS
+    - Cache must have an invalidation strategy
+      to make sure only the most current data is used in there. 
+
+image::https://user-images.githubusercontent.com/35751560/173300566-37b39337-39a5-4ccc-aec4-889f6d9391b4.png[]
+
 ''''
+
+    ====== ElastiCache Solution Architecture – User Session Store ======
+    - User logs into any of the application
+    - The application writes the session data into ElastiCache
+    - The user hits another instance of our application
+    - The instance retrieves the data and the user is already logged in
+
+image::https://user-images.githubusercontent.com/35751560/173305862-59ad34f8-09de-45c3-8f3d-f6e76e01b157.pngp[]
+
+
+''''
+----
+====== ElastiCache – Redis vs Memcached ======
+
+[REDIS]
+- Multi AZ with Auto-Failover
+- Read Replicas to scale reads and have high availability
+- Persistent, Data Durability:
+    Append Only File (AOF),
+    backup and restore features
+
+        Replication
+<REDIS> -----------> <REDIS>
+
+[MEMCACHED]
+- Multi-node for partitioning of data (sharding)
+- Non persistent
+- No backup and restore
+- Multi-threaded architecture
+
+<Memcached>  +   <Memcached>
+          sharding
+----
+
+
 ## 7-64-Handing Extreme Rates
+page 350
+----
+====== Handling Extreme Rates ====== 
+----
+image::https://user-images.githubusercontent.com/35751560/173307039-b40979b4-815e-48a2-b829-f120a1959a1c.png[]
 
 
-.テーブルタイトル
-|===
-|カラム名1 |カラム名2 |カラム名3 
-
-|セル11
-|セル12
-|セル13
-
-|セル21
-|セル22
-|セル23
-|===

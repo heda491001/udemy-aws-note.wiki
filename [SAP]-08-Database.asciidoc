@@ -1,5 +1,66 @@
 
 ## 8-65-DynamoDB
+page 352
+
+----
+====== DynamoDB – in short ======
+
+- NoSQL database, fully managed, massive scale (1,000,000 rps)
+- Similar to Apache Cassandra 
+    (can migrate to DynamoDB)
+- No disk space to provision, max object size is 400 KB
+- Capacity: 
+    provisioned (WCU, RCU, & Auto Scaling) 
+        or 
+    on-demand
+- Supports CRUD (Create Read Update Delete)
+- Read: 
+    eventually 
+        or 
+    strong consistency
+- Supports transactions across multiple tables (ACID support)
+- Backups available, point in time recovery
+- Table classes: 
+    Standard and Infrequent Access (IA)
+----
+
+
+----
+====== DynamoDB - Basics ======
+
+- DynamoDB is made of tables
+
+- table 
+    Each table has a primary key (must be decided at creation time)
+    Each table can have an infinite number of items (= rows)
+
+- items
+    Each item has attributes (can be added over time – can be null)
+    Maximum size of a item is 400KB
+    Data types supported are:
+        Scalar Types: 
+            String, Number, Binary, Boolean, Null
+        Document Types: 
+            List, Map
+        Set Types: 
+            String Set, Number Set, Binary Set
+
+----
+
+----
+====== AAAAAA ======
+DynamoDB – Primary Keys
+• Option 1: Partition key only (HASH)
+• Partition key must be unique for each
+item
+• Partition key must be “diverse” so
+that the data is distributed
+• Example: user_id for a users table
+
+----
+image::[]
+
+
 ## 8-66-Amazon OpenSearch
 ## 8-67-RDS
 ## 8-68-Aurora
@@ -101,3 +162,17 @@ image::[]
 ----
 image::[]
 
+
+
+.テーブルタイトル
+|===
+|カラム名1 |カラム名2 |カラム名3 
+
+|セル11
+|セル12
+|セル13
+
+|セル21
+|セル22
+|セル23
+|===

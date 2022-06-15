@@ -152,10 +152,24 @@ image::https://user-images.githubusercontent.com/35751560/173404341-cd718bcc-15b
 
 ----
 ====== DynamoDB Solution Architecture Indexing objects in DynamoDB ======
-----
-image::https://user-images.githubusercontent.com/35751560/173404655-dbf1d670-55a5-4e3c-b978-47c16c4e3f75.png[]
-''''
 
+write
+------> S3
+        └--> Lambda
+                └---> DynamoDB table
+                        ↑
+                        |
+                        |
+        API for object metadata
+        - Search by date
+        - Total storage used by a customer
+        - List of all objects with certain attributes
+        - Find all objects uploaded within a date range        
+
+----
+
+
+''''
 ----
 ====== AAAAAA ======
 

@@ -24,6 +24,7 @@ page 352
     Standard and Infrequent Access (IA)
 ----
 
+''''
 
 ----
 ====== DynamoDB - Basics ======
@@ -47,32 +48,126 @@ page 352
 
 ----
 
+''''
+
+----
+====== DynamoDB – Primary Keys ======
+
+Option 1: 
+    Partition key only (HASH)
+
+Partition key 
+    must be unique for each item
+    must be “diverse” so that the data is distributed
+
+Example: 
+    user_id for a users table
+----
+image::https://user-images.githubusercontent.com/35751560/173402237-fb17f07b-4bdb-46a0-8704-bacc41873d8d.png[]
+
+''''
+
+
+----
+====== DynamoDB – Primary Keys ======
+
+Option 2: 
+    Partition key + Sort Key
+
+The combination must be unique
+Data is grouped by partition key
+Sort key == range key
+
+Example: 
+    users-games table
+        user_id for the partition key
+        game_id for the sort key
+
+Example good sort key: 
+    timestamp
+
+
+----
+image::https://user-images.githubusercontent.com/35751560/173402502-301f7833-d359-4bbb-971b-8166af643858.png[]
+
+''''
+
+
+----
+====== DynamoDB – Indexes ======
+
+Object = primary key + optional sort key + attributes
+
+LSI – Local Secondary Index
+    Keep the same primary key
+    Select an alternative sort key
+    Must be defined at table creation time
+
+GSI – Global Secondary Index
+    Change the primary key and optional sort sort
+    Can be defined after the table is created
+
+You can only query by PK + sort key on the main table & indexes (≠ RDS)
+
+----
+''''
+
+----
+====== DynamoDB – Important Features ======
+
+- TTL: 
+    automatically expire row after a specified epoch date
+
+
+- DynamoDB Streams:
+    react to changes to DynamoDB tables in real time 
+    Can be read by AWS Lambda, EC2…
+    24 hours retention of data
+
+    CRUD                 Stream
+    ----> DynamoDB Table -------> Lambda --+---> Amazon ES (ElasticSearch)
+                                        └---> Kinesis
+
+
+- Global Tables: (cross region replication) 
+    Active Active replication, many regions 
+    Must enable DynamoDB Streams
+    Useful for low latency, DR purposes
+
+    CRUD                  replication                  CRUD
+    ----> DynamoDB Table <-----------> DynamoDB Table <-----
+            us-east-1                  ap-noutheast-1
+----
+''''
+
+----
+====== Amazon Kinesis Data Streams for DynamoDB ======
+
+You can use Kinesis Data Streams to capture item-level changes in DynamoDB
+Custom and longer data retention period (> 24 hours in DynamoDB Streams)
+----
+image::https://user-images.githubusercontent.com/35751560/173404341-cd718bcc-15b4-45fb-a5aa-bd468ca8f61a.png[]
+
+''''
+
+----
+====== DynamoDB Solution Architecture Indexing objects in DynamoDB ======
+----
+image::https://user-images.githubusercontent.com/35751560/173404655-dbf1d670-55a5-4e3c-b978-47c16c4e3f75.png[]
+''''
+
 ----
 ====== AAAAAA ======
-DynamoDB – Primary Keys
-• Option 1: Partition key only (HASH)
-• Partition key must be unique for each
-item
-• Partition key must be “diverse” so
-that the data is distributed
-• Example: user_id for a users table
+
 
 ----
 image::[]
+
 
 
 ## 8-66-Amazon OpenSearch
 ## 8-67-RDS
 ## 8-68-Aurora
-
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
 
 
 ----

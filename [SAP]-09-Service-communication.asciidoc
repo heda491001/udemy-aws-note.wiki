@@ -105,8 +105,6 @@ https://us-east-1.console.aws.amazon.com/states/home?region=us-east-1#/samplePro
 # Note: Step Functions does not integrate natively with AWS Mechanical Turk
 
 ----
-image::[]
-
 
 
 ''''
@@ -121,52 +119,135 @@ page 390
 
 ''''
 ----
-====== A ======
+====== AWS SWF – Simple Workflow Service ======
 
+- Coordinate work amongst applications
+- Code runs on EC2 
+    # not serverless
+- 1 year max runtime
+- Concept of “activity step” and “decision step”
+- Has built-in “human intervention” step
 
+Example: 
+    order fulfilment from web to warehouse to delivery
 
-----
-image::[]
-
-
-
-
-''''
-----
-====== A ======
-
-
-
-----
-image::[]
-
-
-
-
-''''
-----
-====== A ======
-
-
+Step Functions is recommended to be used for new applications, except:
+If you need 
+    - external signals to intervene in the processes
+    - child processes that return values to parent processes
+    - to use Amazon Mechanical Turk
 
 ----
-image::[]
-
 
 ## 9-71-SQS
+page 391
+
+''''
+----
+====== SQS ======
+
+- Serverless, managed queue, integrated with IAM
+- Can handle extreme scale, no provisioning required
+- Used to decouple services
+- Message size of max 256 KB 
+    (use a pointer to S3 for large messages)
+- Can be read from EC2 (optional ASG), Lambda
+- SQS could be used as a write buffer for DynamoDB
+
+SQS FIFO:
+    - receive messages in order they were sent
+    - 300 messages/s without batching, 3000 /s with batching
+
+----
+
+''''
+----
+====== SQS – Solution Architecture Idempotency ======
+
+- Messages can be processed twice by consumer 
+    # in case of failures, timeouts, etc
+- To hedge against that problem, implement idempotency at the consumer level
+- Means the same action done twice by the consumer won’t duplicate the effec
+
+----
+image::https://user-images.githubusercontent.com/35751560/173991233-88b28b06-1049-413f-ac41-d3ff96cb992b.png[]
+
+
+
+''''
+----
+====== Lambda – Event Source Mapping SQS & SQS FIFO ======
+
+- Event Source Mapping will poll SQS (Long Polling)
+- Specify batch size (1-10 messages)
+- Recommended: 
+    Set the queue visibility timeout to 6x the timeout of your Lambda function
+- To use a DLQ
+    set-up on the SQS queue, not Lambda 
+        # DLQ for Lambda is only for async invocations
+    Or use a Lambda destination for failures
+
+----
+image::https://user-images.githubusercontent.com/35751560/173997221-7d29c8d4-3e2d-42a8-8b88-5ea6782fddeb.png[]
+
+
+''''
+----
+====== SQS - Solution Architecture Request / Response queue (async) ======
+
+- Decoupling
+- Fault-Tolerance
+- Load Balancing
+
+Client                work processor
+    |                       |
+    |-------> [SQS] ------> |  
+    |     Request Queue     |
+    |                       |
+    |<------- [SQS] <------ |
+    |    Response Queue     |
+
+----
+
 ## 9-72-Amazon MQ
+Page 395
+
+----
+====== Amazon MQ ======
+
+- SQS, SNS are “cloud-native” services, 
+  and they’re using proprietary protocols from AWS.
+
+- Traditional applications running from on-premises may use open protocols 
+  such as: 
+    MQTT, AMQP, STOMP, Openwire, WSS
+
+- When migrating to the cloud, 
+    instead of re-engineering the application to use SQS and SNS, 
+    we can use Amazon MQ
+- Amazon MQ = managed Apache ActiveMQ
+
+Amazon MQ 
+    doesn’t “scale” as much as SQS / SNS
+    runs on a dedicated machine, can run in HA with failover
+    has both queue feature (~SQS) and topic features (~SNS)
+
+----
+
+
+''''
+----
+====== Amazon MQ – Re-platform ======
+
+IBM MQ, TIBCO EMS, Rabbit MQ, and Apache ActiveMQ can be migrated to Amazon MQ
+
+----
+image::https://user-images.githubusercontent.com/35751560/173998322-f99a05b0-3284-4c15-b55b-e9e5bb4495f4.png[]
+
+
 ## 9-73-Amazon SNS
 ## 9-74-Amazon SNS-SQS Fan out pattern
 
-
-''''
-----
-====== A ======
-
-
-
-----
-image::[]
 
 
 ''''

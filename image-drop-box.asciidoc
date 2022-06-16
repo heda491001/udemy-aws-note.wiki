@@ -1,5 +1,10 @@
 # up load a image to github
 
+
+
+![image](https://user-images.githubusercontent.com/35751560/173960624-1c3e21a1-22b6-432a-b460-df99aa4d2e6d.png)
+
+
 '''
 
 title

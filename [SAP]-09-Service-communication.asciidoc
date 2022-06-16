@@ -1,6 +1,158 @@
 
 ## 9-69-StepFunction
+page 383
+
+''''
+----
+====== AWS Step Functions ======
+
+- Build serverless visual workflow to orchestrate your Lambda functions
+
+- Represent flow as a JSON state machine
+
+- Features: 
+    sequence, parallel, conditions, timeouts, error handling…
+
+- Maximum execution time of 1 year
+
+- Possibility to implement human approval feature
+
+- If you chain Lambda functions using Step Functions, 
+  be mindful of the added latency to pass the calls. 
+
+----
+
+
+
+''''
+----
+====== Visual workflow in Step Functions ======
+
+----
+image::https://user-images.githubusercontent.com/35751560/173981869-a238cc4c-bbb0-409a-bc0f-df9387a041ba.png[]
+
+
+
+''''
+----
+====== Step Function Integrations ======
+
+Optimized Integrations
+    - Can invoke a Lambda function
+    - Run an AWS Batch job
+    - Run an ECS task and wait for it to complete
+    - Insert an item from DynamoDB
+    - Publish message to SNS, SQS
+    - Launch an EMR, Glue, or SageMaker jobs
+    - Launch another Step Function workflow…
+
+AWS SDK Integrations
+    - Access 200+ AWS services from your State Machine
+    - Works like standard AWS SDK API call
+
+----
+image::https://user-images.githubusercontent.com/35751560/173982114-ba0d134f-c890-4e6f-9824-cf45f6ee93d7.png[]
+
+
+''''
+----
+====== Step Functions Workflow Triggers ======
+
+You can invoke a Step Function Workflow (State Machine) using:
+    - AWS Management Console
+    - AWS SDK (StartExecution API call)
+    - AWS CLI (start-execution)
+    - AWS Lambda (StartExecution API call)
+    - API Gateway
+    - EventBridge
+    - CodePipeline
+    - Step Functions
+----
+image::https://user-images.githubusercontent.com/35751560/173982309-189f5461-182d-4e44-bf27-49eeefe584ac.png[]
+
+
+
+''''
+----
+====== Step Functions – Sample Projects ======
+
+just check below page
+
+https://us-east-1.console.aws.amazon.com/states/home?region=us-east-1#/sampleProjects
+
+----
+
+
+''''
+----
+====== Step Functions –Tasks  ======
+
+- Lambda Tasks
+    Invoke a Lambda function
+
+- Activity Tasks:
+    Activity worker (HTTP), EC2 Instances, mobile device, on premise DC
+    They poll the Step functions service
+
+- Service Tasks:
+    Connect to a supported AWS service
+    Lambda function, ECS Task, Fargate, DynamoDB, Batch job, SNS topic, SQS queue
+
+- Wait Task:
+    To wait for a duration or until a timestamp
+
+
+# Note: Step Functions does not integrate natively with AWS Mechanical Turk
+
+----
+image::[]
+
+
+
+''''
+----
+====== Step Functions – Solution Architecture  ======
+
+----
+image::https://user-images.githubusercontent.com/35751560/173982733-83d183e9-fe97-4b0b-9d67-deb8b07250d9.png[]
+
 ## 9-70-SWF
+page 390
+
+''''
+----
+====== A ======
+
+
+
+----
+image::[]
+
+
+
+
+''''
+----
+====== A ======
+
+
+
+----
+image::[]
+
+
+
+
+''''
+----
+====== A ======
+
+
+
+----
+image::[]
+
+
 ## 9-71-SQS
 ## 9-72-Amazon MQ
 ## 9-73-Amazon SNS

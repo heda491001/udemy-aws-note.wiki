@@ -439,8 +439,8 @@ image::https://user-images.githubusercontent.com/35751560/174006188-e694ac0b-22e
 - Data is not persisted (lost if not delivered) +
 - Pub/Sub +
 - Up to 100,000 topics +
-- No need to provision throughput
-- Integrates with SQS for fan- out architecture pattern
+- No need to provision throughput +
+- Integrates with SQS for fan- out architecture pattern +
 - FIFO capability for SQS FIFO
 
 |

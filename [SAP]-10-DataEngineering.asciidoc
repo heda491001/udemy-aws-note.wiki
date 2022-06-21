@@ -1,5 +1,118 @@
 
 ## 10-75-Kinesis Data Streams
+page 410
+
+----
+====== AWS Kinesis Overview ======
+
+- Kinesis is a managed “data streaming” service
+
+- Great for 
+    application logs, metrics, IoT, clickstreams
+    “real-time” big data
+    streaming processing frameworks (Spark, NiFi, etc…)
+
+- Data is automatically replicated synchronously to 3 AZ
+
+- Kinesis Streams: 
+    low latency streaming ingest at scale
+- Kinesis Analytics: 
+    perform real-time analytics on streams using SQL
+- Kinesis Firehose: 
+    load streams into S3, Redshift, ElasticSearch & Splunk
+
+----
+image::https://user-images.githubusercontent.com/35751560/174899331-270225ca-d162-41d4-8533-b19aed1f88eb.png[]
+
+----
+- Streams are divided in ordered Shards / Partitions
+                ┌-- Shard 1 --┐
+-> producers -->+-- Shard 2 --+--> consumers --->
+                └-- Shard 3 --┘
+
+- Data retention is 24 hours by default, can go up to 365 days
+
+- Ability to reprocess / replay data
+
+- Multiple applications can consume the same stream
+
+- Real-time processing with scale of throughput
+
+- Once data is inserted in Kinesis, it can’t be deleted (immutability)
+----
+
+----
+====== Kinesis Streams Shards ======
+
+- Two modes for capacity:
+    On-demand: 
+        no capacity planning, Kinesis scales shards automatically
+    Provisioned: 
+        you manage the shards over time
+        
+- Batching available or per message calls.
+- The number of shards can evolve over time (reshard / merge)
+
+- Records are ordered per shard
+
+----
+
+----
+====== Kinesis Producers & Consumers ======
+
+--KINESIS PRODUCERS----
+
+- AWS SDK: 
+    simple producer
+- Kinesis Producer Library (KPL):
+    batch, compression, retries, C++, Java
+- Kinesis Agent:
+    Monitor log files and sends them to Kinesis directly
+    can write to Kinesis Data Streams AND Kinesis Data Firehose
+
+--KINESIS CONSUMERS----
+
+- AWS SDK: 
+    simple consumer
+- Lambda: 
+    (through Event source mapping)
+- Kinesis Producer Library(KCL): 
+    checkpointing, coordinated reads
+
+----
+image::https://user-images.githubusercontent.com/35751560/174900530-7bd5bbbc-65cc-46c3-bac2-2a84c14a05ad.png[]
+
+
+----
+====== Kinesis Data Streams Limits to know  ======
+
+Producer: 
+    - 1MB/s or 1000 messages/s at write PER SHARD
+    - “ProvisionedThroughputException” otherwise 
+
+Consumer Classic: 
+    - 2MB/s at read PER SHARD across all consumers 
+    - 5 API calls per second PER SHARD across all consumers Consumer
+    
+Enhanced Fan-Out: 
+    - 2MB/s at read PER SHARD, PER ENHANCED CONSUMER 
+    - No API calls needed (push model) 
+
+Data Retention: 
+    - 24 hours data retention by default 
+    - Can be extended to 7 days
+
+----
+image::[]
+
+
+----
+====== AAAAAA ======
+
+
+----
+image::[]
+
 ## 10-76-Kinesis Data Firehose
 ## 10-77-Kinesis Data Analytics
 ## 10-78-Streaming Architectures

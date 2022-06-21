@@ -214,6 +214,44 @@ If real-time flush from Kinesis Data Streams to S3 is needed, use Lambda
 
 
 ## 10-77-Kinesis Data Analytics
+
+page 421
+----
+====== Kinesis Analytics, Conceptually… ======
+----
+image::https://user-images.githubusercontent.com/35751560/174904006-6745c690-d363-4e88-90ba-9fd1e129a87f.png[]
+
+''''
+----
+====== Kinesis Analytics, In more depth… ======
+----
+image::https://user-images.githubusercontent.com/35751560/174904098-b39cc5d4-1aab-4b21-a59f-697995e51f7d.png[]
+
+''''
+
+----
+====== Kinesis Data Analytics ======
+
+Use cases
+    - Streaming ETL: 
+        select columns, make simple transformations, on streaming data
+    - Continuous metric generation: 
+        live leaderboard for a mobile game
+    - Responsive analytics: 
+        look for certain criteria and build alerting (filtering)
+
+
+Features
+    - Pay only for resources consumed (but it’s not cheap)
+    - Serverless; scales automatically
+    - Use IAM permissions to access streaming source and destination(s)
+    - SQL or Flink to write the computation
+        # Apache Flink , a java base soft
+    - Schema discovery
+    - Lambda can be used for pre-processing
+
+----
+
 ## 10-78-Streaming Architectures
 ## 10-79-AWS Batch
 ## 10-80-Amazon EMR
@@ -223,15 +261,6 @@ If real-time flush from Kinesis Data Streams to S3 is needed, use Lambda
 ## 10-84-Amazon DocumentDB
 ## 10-85-Athena & Quicksight
 ## 10-86-Big Data Architecture
-
-''''
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
 
 
 ''''

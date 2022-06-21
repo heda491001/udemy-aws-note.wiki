@@ -103,17 +103,101 @@ Data Retention:
     - Can be extended to 7 days
 
 ----
-image::[]
 
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
 
 ## 10-76-Kinesis Data Firehose
+
+page 416
+
+----
+====== Kinesis Data Firehose ======
+----
+image::https://user-images.githubusercontent.com/35751560/174902122-46b9457f-24d9-4881-9ce5-ddee64f8f200.png[]
+
+----
+Fully Managed Service, no administration, automatic scaling, serverless
+for batch write data to some targets to store
+
+target could be
+    - AWS: 
+        Redshift / Amazon S3 / ElasticSearch
+    - 3rd party partner: 
+        Splunk / MongoDB / DataDog / NewRelic / …
+    - Custom: 
+        send to any HTTP endpoint
+
+Pay for data going through Firehose
+
+Near Real Time
+    - 60 seconds latency minimum for non full batches
+    - Or minimum 1MB of data at a time
+
+Supports many data formats, conversions, transformations, compression
+Supports custom data transformations using AWS Lambda
+
+Can send failed or all data to a backup S3 bucket
+
+----
+
+----
+====== Kinesis Data Firehose Delivery Diagram ======
+----
+image::https://user-images.githubusercontent.com/35751560/174902558-ce4057a8-020a-4896-a515-f5e23e4b8642.png[]
+
+
+----
+====== Firehose Buffer Sizing ======
+
+Firehose accumulates records in a buffer
+The buffer is flushed based on time and size rules
+
+# you need to setup both in creation
+Buffer Size (ex: 32MB): 
+    if that buffer size is reached, it’s flushed
+Buffer Time (ex: 1 minute): 
+    if that time is reached, it’s flushed
+
+Firehose can automatically increase the buffer size to increase throughput
+
+High throughput => Buffer Size will be hit
+Low throughput => Buffer Time will be hit
+
+If real-time flush from Kinesis Data Streams to S3 is needed, use Lambda
+
+----
+
+----
+====== Kinesis Data Streams vs Firehose ======
+
+----
+
+|===
+|Kinesis Data Streams |Kinesis Data Firehose
+
+|
+
+* Streaming service for ingest at scale
+* Write custom code (producer / consumer)
+* Real-time (~200 ms)
+* Manage scaling (shard splitting / merging)
+* Data storage for 1 to 365 days
+* Supports replay capability
+
+|
+
+* Load streaming data into S3 / Redshift / ES / 3rd party / custom HTTP
+* Fully managed
+* Near real-time (buffer time min. 60 sec)
+* Automatic scaling
+* No data storage
+* Doesn’t support replay capability
+
+|===
+
+
+
+
+
 ## 10-77-Kinesis Data Analytics
 ## 10-78-Streaming Architectures
 ## 10-79-AWS Batch

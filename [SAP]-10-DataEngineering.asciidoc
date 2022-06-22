@@ -347,6 +347,103 @@ image::https://user-images.githubusercontent.com/35751560/174942473-8d808a0a-a60
 
 
 ## 10-79-AWS Batch
+
+page 427
+
+----
+====== AWS Batch ======
+
+Run batch jobs as Docker images
+
+Two options:
+    1. Run on AWS Fargate (fully serverless offering)
+    2. Dynamic provisioning of the instances (EC2 & Spot Instances) – in VPC
+
+Optimal quantity and type based on volume and requirements
+No need to manage clusters, fully serverless
+You just pay for the underlying resources used
+
+Example:
+    batch process of images, running thousands of concurrent jobs
+
+Schedule Batch Jobs using CloudWatch Events
+Orchestrate Batch Jobs using AWS Step Functions
+
+----
+''''
+
+----
+====== AWS Batch – Solution Architecture ======
+----
+
+image::https://user-images.githubusercontent.com/35751560/174958619-c739f1a6-8f41-493d-9f32-0a65f0546757.png[]
+
+''''
+
+----
+====== Batch vs. Lambda ======
+
+Lambda:
+  - Time limit
+  - Limited runtimes (built in runtimes, or Docker images built for Lambda)
+  - Limited temporary disk space
+  - Serverless
+
+Batch:
+  - No time limit
+  - Any runtime as long as it’s packaged as a Docker image
+  - Rely on EBS / instance store for disk space
+  - Relies on EC2 (can be managed by AWS) or AWS Fargate
+
+----
+
+''''
+
+----
+====== AWS Batch – Compute Environments  ======
+
+Managed Compute Environment:
+  - AWS Batch managed the capacity and instance types within the environment
+  - You can choose EC2 On-Demand or Spot Instances
+  - You can choose Fargate On-Demand or Fargate Spot Instances
+  - You can set a maximum price for Spot Instances
+  - Launched within your own VPC :
+        If you launch within your own private subnet, make sure it has access to the ECS service
+        Either using a NAT gateway / instance or using VPC Endpoints for ECS
+
+Unmanaged Compute Environment
+  - You control and manage EC2 instance configuration, provisioning and scaling
+
+----
+
+
+''''
+
+----
+====== AWS Batch – Managed Compute Environment  ======
+----
+image::https://user-images.githubusercontent.com/35751560/174959308-ab06471d-5f4a-4df1-a7d1-40577f849c31.png[]
+
+
+''''
+
+----
+====== AWS Batch – Multi Node Mode ======
+
+Multi Node: 
+    large scale, good for HPC (high performance computing)
+
+  -  Leverages multiple EC2 / ECS instances at the same time
+  -  Good for tightly coupled workloads
+  -  Represents a single job, and specified how many nodes to create for the job
+  -  1 main node, and many child node.
+  -  Does not work with Spot Instances
+  -  Works better if your EC2 launch mode is a Aplacement group ”cluster”
+
+----
+image::https://user-images.githubusercontent.com/35751560/174959700-c09d490f-005d-436f-ac10-a1e0685d8e34.png[]
+
+
 ## 10-80-Amazon EMR
 ## 10-81-Running Jobs on AWS
 ## 10-82-AWS Glue

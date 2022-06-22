@@ -253,6 +253,99 @@ Features
 ----
 
 ## 10-78-Streaming Architectures
+
+page 424
+
+----
+====== Full Data Engineering Pipeline Real-Time Layer ======
+----
+image::https://user-images.githubusercontent.com/35751560/174942473-8d808a0a-a600-4b62-af82-75572b81d52e.png[]
+
+''''
+
+----
+====== Streaming Architectures - 3000 messages of 1 KB per second ======
+
+1)  Kinesis
+   
+    ---> KDS ---> Lambda
+
+  - 3 shards : 3MB/s in
+  - 3 × $ 0.015/hr = $32.4/mth
+  - Must use KDF for output to S3
+
+2) DynamoDB + Streams
+
+    --> DynamoDB --------> Lambda
+            DynamoDB Streams
+
+  - 3000 WCU = 3 MB/s
+  - = $1,450.90 / month
+  - Storage in DynamoDB
+
+----
+
+''''
+
+----
+====== Comparison Charts  ======
+----
+
+
+|===
+| |Kinesis Data Streams |SQS |SQS FIFO |SNS | DynamoDB | S3 
+
+|Data
+|Immutable
+|Immutable
+|Immutable
+|Immutable
+|Mutable
+|Mutable
+
+|Retention
+|1-7 days, export to S3 using KDF
+|1-14 days
+|1-14 days
+|No retention
+|Infinite or can implement TTL
+|Infinite, can setup lifecycle policies
+
+|Ordering
+|Per shard
+|No ordering
+|Per group-id
+|No ordering
+|No ordering
+|No ordering
+
+|Scalability
+|Provision shards
+|Soft limit
+|300 msg/s Or 3000 if batch
+|Soft limit
+|WCU & RCU On-demand
+|Infinite 3500 PUT 5500 GET / prefix
+
+|Readers
+|EC2, Lambda, KDF, KDA, KCL (checkpoint)
+|EC2, Lambda 
+|EC2, Lambda 
+|HTTP, Lambda ,Email , SQS…
+|DynamoDB Streams
+|SDK, S3 Events
+
+|Latency
+|KDS (200 ms) KDF (1 min)
+|Low (10-100ms)
+|Low (10-100ms)
+|Low (10-100ms)
+|Low (10-100ms)
+|Low (10-100ms)
+
+|===
+
+
 ## 10-79-AWS Batch
 ## 10-80-Amazon EMR
 ## 10-81-Running Jobs on AWS

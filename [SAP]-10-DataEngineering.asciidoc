@@ -501,12 +501,12 @@ One big cluster vs many smaller ones? Long running vs transient?
 ====== Amazon EMR – Instance Configuration ======
 ----
 ----
-• Uniform instance groups: 
+- Uniform instance groups: 
     select a single instance type and purchasing option for each node (has auto scaling)
 ----
 image::https://user-images.githubusercontent.com/35751560/174969852-83ade79f-3938-4d6d-8147-9444edbd6d30.png[]
 ----
-• Instance fleet: 
+- Instance fleet: 
     select target capacity, mix instance types and purchasing options (no Auto Scaling)
 ----
 image::https://user-images.githubusercontent.com/35751560/174970218-5640999c-70d8-4f5b-9005-cfbcf1d90d31.png[]
@@ -515,57 +515,243 @@ image::https://user-images.githubusercontent.com/35751560/174970218-5640999c-70d
 
 
 ## 10-81-Running Jobs on AWS
-
-----
-====== AAAAAA ======
+page 437
 
 
 ----
-image::[]
+====== Running Jobs on AWS ======
+
+----------------------
+Strategy 1:
+    Provision EC2 instance 
+    (long running - CRON jobs)
+
+    EC2
+
+----------------------
+Strategy 2:
+    CloudWatch Events + Lambda(cron)
+            
+            cron shecdule
+    CW Events ----------> lambda
+
+----------------------
+Strategy 3:
+    Reactive Workflow
+
+            |
+ CW Events  |
+ S3 Events  |
+ API Gateway| ------> lambda --------->
+ SQS, SNS   |
+ Etc ...    |
+            |
+
+----------------------
+Strategy 4:
+    use AWS BAtch
+
+    CW Events ------> Batch
+
+----------------------
+Strategy 5:
+    use Fargate
+
+    CW Events ----> Fargate
+
+----------------------
+Strategy 6:
+    Use EMR
+    (step execution or cluster)
+
+    EMR
+
+----
+
+
+## 10-82-AWS Glue
+page 438
+
+----
+====== AWS Glue ======
+- Managed extract, transform, and load (ETL) service
+- Useful to prepare and transform data for analytics
+- Fully serverless service 
+----
+image::https://user-images.githubusercontent.com/35751560/176062538-5e6d66a8-a9c0-4a2f-b3cd-1df3b68fa1d7.png[]
+
 
 ''''
 
 ----
-====== AAAAAA ======
+====== Glue Data Catalog ======
 
+Glue Data Catalog:
+     catalog of datasets 
 
 ----
-image::[]
+image::https://user-images.githubusercontent.com/35751560/176062826-b9be1044-0f6e-42b4-aeb9-3712b463c9b1.png[]
 
-
-## 10-82-AWS Glue
 ## 10-83-Redshift
+page 440
+----
+====== Redshift Overview ======
+
+Redshift is based on PostgreSQL, but it’s not used for OLTP
+
+It’s OLAP 
+    – online analytical processing 
+    (analytics and data warehousing)
+
+10x better performance than other data warehouses, scale to PBs of data
+
+Columnar storage of data 
+    (instead of row based)
+
+Massively Parallel Query Execution (MPP)
+
+Pay as you go based on the instances provisioned
+
+Has a SQL interface for performing the queries
+
+BI tools such as AWS Quicksight or Tableau integrate with it
+
+----
+''''
+
+----
+====== Redshift Continued… ======
+
+Data is loaded from 
+    S3, Kinesis Firehose, DynamoDB, DMS…
+
+Based on node type: 
+    up to 100+ nodes, up to 16 TB of space per node
+
+Can provision multiple nodes, but it’s not Multi-AZ
+    Leader node:    for query planning, results aggregation
+    Compute node:   for performing the queries, send results to leader
+
+Backup & Restore, Security VPC / IAM / KMS, Monitoring
+
+Redshift Enhanced VPC Routing: 
+    COPY / UNLOAD goes through VPC
+
+Redshift is provisioned, 
+    so it’s worth it when you have a sustained usage
+    (use Athena if the queries are sporadic instead)
+
+----
+
+''''
+
+----
+====== Redshift – Snapshots & DR ======
+
+Snapshots 
+    are point-in-time backups of a cluster, stored internally in S3
+    are incremental (only what has changed is saved)
+
+You can restore a snapshot into a new cluster
+
+Automated: 
+    every 8 hours, every 5 GB, or on a schedule.
+    Set retention
+
+Manual: snapshot is retained until you delete it
+You can configure Amazon Redshift to automatically copy snapshots
+(automated or manual) of a cluster to another AWS Region
+
+----
+
+''''
+
+----
+====== Cross-Region Snapshot Copy for an KMSEncrypted Redshift  ======
+
+----
+image::https://user-images.githubusercontent.com/35751560/176066137-48f8ab13-ce68-4e8e-b02e-89cb3b897c12.png[]
+
+''''
+
+----
+====== Redshift Spectrum ======
+
+Query data that is already in S3 without loading it
+
+Must have a Redshift cluster available to start the query
+
+The query is then submitted to thousands of Redshift Spectrum nodes
+
+----
+image::https://user-images.githubusercontent.com/35751560/176066292-d65d12ee-e094-4e05-ac3e-f99838edc661.png[]
+
+''''
+
+----
+====== ====== Redshift Workload Management (WLM) ======
+
+Enables you to flexibly manage queries’ priorities within workloads
+
+Example: 
+    prevent short, fast-running queries 
+    from getting stuck behind long-running queries
+
+Define multiple query queues (Superuser queue, User-defined queues) 
+
+Route queries to the appropriate queues at runtime
+
+Automatic WLM   –   queues and resources managed by Redshift
+Manual WLM      –   queues and resources managed by you
+
+----
+image::https://user-images.githubusercontent.com/35751560/176066613-67740098-8653-4ed5-8ddc-27bea319e7c8.png[]
+
+
+''''
+
+----
+====== Redshift Concurrency Scaling ======
+
+Enables you 
+    to provide consistently fast performance 
+    with virtually unlimited concurrent users and queries
+
+Redshift automatically 
+    adds additional cluster capacity (Concurrency-Scaling Cluster) 
+    to process an increase in requests
+
+Ability to decide which queries sent to the concurrency-Scaling Cluster using WLM
+
+Charged per second
+
+----
+image::https://user-images.githubusercontent.com/35751560/176066709-984d8fa1-bb63-4a99-961e-a74593107c4d.png    []
+
 ## 10-84-Amazon DocumentDB
+page 447
+----
+====== DocumentDB ======
+
+- Aurora is an “AWS-implementation” of PostgreSQL / MySQL …
+- DocumentDB is the same for MongoDB (which is a NoSQL database)
+- MongoDB is used to store, query, and index JSON data
+- Similar “deployment concepts” as Aurora
+- Fully Managed, highly available with replication across 3 AZ
+- DocumentDB storage automatically grows in increments of 10GB
+- Automatically scales to workloads with millions of requests per seconds
+
+----
+
 ## 10-85-Athena & Quicksight
 ## 10-86-Big Data Architecture
 
 
-''''
 
-----
-====== AAAAAA ======
-
-
-----
-image::[]
 
 ''''
 
-----
-====== AAAAAA ======
 
-
-----
-image::[]
-
-''''
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
 
 ''''
 

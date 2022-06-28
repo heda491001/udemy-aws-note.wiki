@@ -744,80 +744,89 @@ page 447
 ----
 
 ## 10-85-Athena & Quicksight
+page 448
+
+
+----
+====== Athena & Quicksight ======
+
+Athena:
+- Serverless SQL queries on top of your data in S3, pay per query, output to S3
+- Supports CSV, JSON, Parquet, ORC, etc…
+- Queries are logged in CloudTrail 
+    (which can be chained with CloudWatch logs)
+- Great for sporadic queries
+- Ready-to-use queries for 
+    VPC Flow Logs, CloudTrail, ALB Access Logs, 
+    Cost and Usage reports (billing), 
+    etc…
+
+Quicksight:
+- Business Intelligence tool for data visualization, creating dashboards
+- Integrates with Athena, Redshift, EMR, RDS…
+
+----
+
+
+''''
+
+----
+====== Athena ====== 
+----
+image::https://user-images.githubusercontent.com/35751560/176106676-f2a29426-07df-4bd7-829d-90fbe14246fa.png[]
+
+
+''''
+
+----
+====== Quicksight ======
+----
+image::https://user-images.githubusercontent.com/35751560/176106845-4082b9e9-e56d-4a21-a11d-f78577906d39.png[]
+
+ 
 ## 10-86-Big Data Architecture
-
-
-
-
-''''
-
-
-
-''''
-
+page 451
 ----
-====== AAAAAA ======
-
-
+====== Full Data Engineering Pipeline Analytics layer ======
 ----
-image::[]
+image::https://user-images.githubusercontent.com/35751560/176107614-c88075a3-ac47-4dd2-ad25-21cbee7671e5.png[]
 
 ''''
 
 ----
-====== AAAAAA ======
-
-
+====== Big Data Ingestion Pipeline ======
 ----
-image::[]
+image::https://user-images.githubusercontent.com/35751560/176107713-49aa5d1b-75fc-4f79-91da-3bd9741057ea.png[]
 
 ''''
 
 ----
-====== AAAAAA ======
+====== Comparison of warehousing technologies ======
 
+EMR
+- Need to use Big Data tools such as Apache Hive, Spark
+- use case
+    One long-running cluster, 
+    many jobs, 
+    with auto-scaling, 
+    or one cluster per job?
+- Purchasing options 
+    Spot, 
+    On Demand, 
+    Reserved Instances
+- Can access data in 
+    DynamoDB and / or S3
+- Scratch data on EBS disks (HDFS) and long term storage in S3 (EMRFS)
 
-----
-image::[]
+Athena
+- Simple queries and aggregations, data must live in S3
+- Serverless, simple SQL queries, out-of-the-box queries for many services (cost & billing..)
+- Audit queries through CloudTrail
 
-''''
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
+Redshift
+- (PostgreSQL DB)
+- Advanced SQL queries, must provision servers
+- Can leverage Redshift Spectrum for serverless queries on S3
 
 ----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
 

@@ -1,6 +1,13 @@
 up load a image to github
 
 # [SAP]-10-DataEngineering
+![image](https://user-images.githubusercontent.com/35751560/176107713-49aa5d1b-75fc-4f79-91da-3bd9741057ea.png)
+
+![image](https://user-images.githubusercontent.com/35751560/176107614-c88075a3-ac47-4dd2-ad25-21cbee7671e5.png)
+
+![image](https://user-images.githubusercontent.com/35751560/176106845-4082b9e9-e56d-4a21-a11d-f78577906d39.png)
+
+![image](https://user-images.githubusercontent.com/35751560/176106676-f2a29426-07df-4bd7-829d-90fbe14246fa.png)
 
 ![image](https://user-images.githubusercontent.com/35751560/176066709-984d8fa1-bb63-4a99-961e-a74593107c4d.png)
 ![image](https://user-images.githubusercontent.com/35751560/176066613-67740098-8653-4ed5-8ddc-27bea319e7c8.png)

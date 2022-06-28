@@ -1,8 +1,23 @@
 up load a image to github
 
-
-
 # [SAP]-10-DataEngineering
+## 10-84-Amazon DocumentDB
+
+
+## 10-83-Redshift
+![image](https://user-images.githubusercontent.com/35751560/176066709-984d8fa1-bb63-4a99-961e-a74593107c4d.png)
+
+![image](https://user-images.githubusercontent.com/35751560/176066613-67740098-8653-4ed5-8ddc-27bea319e7c8.png)
+
+![image](https://user-images.githubusercontent.com/35751560/176066292-d65d12ee-e094-4e05-ac3e-f99838edc661.png)
+
+![image](https://user-images.githubusercontent.com/35751560/176066137-48f8ab13-ce68-4e8e-b02e-89cb3b897c12.png)
+
+## 10-82-AWS Glue
+![image](https://user-images.githubusercontent.com/35751560/176062826-b9be1044-0f6e-42b4-aeb9-3712b463c9b1.png)
+![image](https://user-images.githubusercontent.com/35751560/176062538-5e6d66a8-a9c0-4a2f-b3cd-1df3b68fa1d7.png)
+
+
 ![image](https://user-images.githubusercontent.com/35751560/174970218-5640999c-70d8-4f5b-9005-cfbcf1d90d31.png)
 ![image](https://user-images.githubusercontent.com/35751560/174969852-83ade79f-3938-4d6d-8147-9444edbd6d30.png)
 ![image](https://user-images.githubusercontent.com/35751560/174969016-d0142743-484d-49d2-b89a-284dcddcc5ca.png)

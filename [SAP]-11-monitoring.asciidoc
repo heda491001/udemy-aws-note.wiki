@@ -1,105 +1,211 @@
 
 
 ## 11-87-CloudWatch
+page 455
+
+----
+====== CloudWatch ======
+
+CloudWatch Metrics
+  - Provided by many AWS services
+  - EC2 standard: 
+      5 minutes, detailed monitoring: 1 minute
+  - EC2 RAM is not a built-in metric
+  - Can create custom metrics: 
+      standard resolution 1 minute, high resolution 1 sec
+
+CloudWatch Alarms
+  - Can trigger actions: 
+      EC2 action (reboot, stop, terminate, recover), Auto Scaling, SNS
+  - Alarm events can be intercepted by CloudWatch Events
+
+
+CloudWatch Dashboards
+  - Display metrics and alarms
+  - Can show metrics of multiple regions
+
+----
+
+''''
+
+----
+====== CloudWatch Alarms integrations ======
+----
+image::https://user-images.githubusercontent.com/35751560/176338693-baef2263-feb0-4404-9260-1ea4b5a373a2.png[]
+
+''''
+
+----
+====== CloudWatch Events ======
+
+Intercept events from AWS services
+
+Example: 
+  EC2 Instance Start, 
+  CodeBuild Failure, 
+  S3, 
+  Trusted Advisor
+
+Can intercept any API call with CloudTrail integration
+
+Notable targets:
+  - Compute: 
+      Lambda, Batch, ECS task
+  - Orchestration: 
+      Step Functions, CodePipeline, CodeBuild
+  - Integration: 
+      SQS, SNS, 
+      Kinesis Data Streams, 
+      Kinesis Data Firehose
+  - Maintenance: 
+      SSM, EC2 Actions
+
+----
+
+''''
+
+----
+====== AWS CloudWatch Logs - Sources ======
+
+- SDK, CloudWatch Logs Agent, CloudWatch Unified Agent 
+- Elastic Beanstalk:  collection of logs from application 
+- ECS:                collection from containers 
+- AWS Lambda:         collection from function logs 
+- VPC Flow Logs:      VPC specific logs 
+- API Gateway 
+- CloudTrail based on filter 
+- CloudWatch log agents: for example on EC2 machines 
+- Route53:            Log DNS queries
+
+----
+
+''''
+
+----
+====== CloudWatch Logs ======
+
+- Log groups: 
+    arbitrary name, usually representing an application
+
+- Log stream: 
+    instances within application / log files / containers
+
+- Can define log expiration policies 
+  (never expire, 30 days, etc..)
+
+- Optional KMS encryption
+
+- CloudWatch Logs can send logs to:
+    Amazon S3 (exports)
+    Kinesis Data Streams
+    Kinesis Data Firehose
+    AWS Lambda
+    ElasticSearch
+
+----
+
+''''
+
+----
+====== CloudWatch Logs Metric Filter & Insights ======
+
+CloudWatch Logs can use filter expressions
+  - For example, find a specific IP inside of a log
+  - Or count occurrences of “ERROR” in your logs
+  - Metric filters can be used to trigger alarms
+
+CloudWatch Logs Insights 
+  - can be used to query logs 
+  - and add queries to CloudWatch Dashboards
+
+----
+image::https://user-images.githubusercontent.com/35751560/177187152-dcd72029-4748-4051-b020-f6e8edeae9ec.png[]
+
+''''
+
+----
+====== CloudWatch Logs – S3 Export ======
+
+- S3 buckets must be encrypted with AES-256 (SSE-S3), not SSE-KMS
+- Log data can take up to 12 hours to become available for export
+- The API call is CreateExportTask
+
+- Not near-real time or real-time… use Logs Subscriptions instead
+
+[CloudWatch logs] ----> [Amazon S3]
+
+----
+
+
+''''
+
+----
+====== CloudWatch Logs - Subscriptions Filter ======
+----
+
+image::https://user-images.githubusercontent.com/35751560/177187523-edafce7e-841e-4f10-b07d-e05c2fffc6c3.png[]
+
+
+''''
+
+----
+====== CloudWatch Logs Aggregation Multi-Account & Multi Region ======
+----
+image::https://user-images.githubusercontent.com/35751560/177187703-ca4d5a93-3c11-42e0-8cda-9890c1af7103.png[]
+
+''''
+
+----
+====== CloudWatch Logs Agent & Unified Agent ======
+
+For virtual servers (EC2 instances, on-premises servers…)
+
+CloudWatch Logs Agent : 
+  Old version of the agent
+  Can only send to CloudWatch Logs
+
+CloudWatch Unified Agent :
+  Collect additional system-level metrics such as RAM, processes, etc…
+  Collect logs to send to CloudWatch Logs
+  Centralized configuration using SSM Parameter Store
+
+Batch Sends :
+  batch_count: number of log events to send 
+    (default 10000, min 1)
+  batch_duration: duration of batching for log events 
+    (default & min is 5000ms)
+  batch_size: max size of log events in a batch 
+    (default & max is 1 MB)
+
+* Both agents cannot send logs to Kinesis
+
+----
+
+
 ## 11-88-X-Ray
+page 465
 
 ''''
 
 ----
-====== AAAAAA ======
-
-
+====== AWS X-Ray Visual analysis of our applications ======
 ----
-image::[]
+image::https://user-images.githubusercontent.com/35751560/177188439-44f9047e-c958-401d-bc84-ec51b6fc591b.png[]
 
 ''''
 
 ----
-====== AAAAAA ======
+====== X-Ray ======
 
+Tracing requests across your microservices (distributed systems)
 
-----
-image::[]
-
-''''
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-''''
+Integrations with:
+  EC2 – install the X-Ray agent
+  ECS – install the X-Ray agent or Docker container
+  Lambda
+  Beanstalk - agent is automatically installed
+  API Gateway – helpful to debug errors (such as 504)
+  
+The X-Ray agent or services need IAM permissions to X-Ray
 
 ----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-

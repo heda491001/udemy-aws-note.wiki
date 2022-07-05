@@ -1,106 +1,671 @@
 
 ## 12-89-Elastic Beanstalk
+page 468
+
+----
+====== AWS Elastic Beanstalk Overview ======
+
+Elastic Beanstalk 
+  is a developer centric view of deploying an application on AWS
+
+It uses all the component’s we’ve seen before:
+  EC2, Auto Scaling Group, 
+  Elastic Load Balancers, RDS, 
+  etc…
+
+But it’s all in one view that’s easy to make sense of!
+We still have full control over the configuration of each component
+
+Beanstalk is free but you pay for the underlying instances
+
+----
+
+
+''''
+
+----
+====== Elastic Beanstalk - 1 ======
+
+Support for many platforms:
+- Go                        - Java SE
+- Java with Tomcat          - .NET on Windows Server with IIS
+- Node.js                   - PHP
+- Python                    - Ruby
+- Packer Builder            - Single Container Docker
+- Multicontainer Docker     - Preconfigured Docker
+
+If not supported, you can write your custom platform (advanced)
+
+Beanstalk is great to “Replatform” your application from on-premises to the cloud
+
+----
+
+''''
+
+----
+====== Elastic Beanstalk -2 ======
+
+Managed service
+- Instance configuration / OS is handled by Beanstalk
+- Deployment strategy is configurable but performed by Elastic Beanstalk
+
+Just the application code is the responsibility of the developer
+
+Three architecture models:
+  - Single Instance deployment: 
+      good for dev
+  - LB + ASG: 
+      great for production or pre-production web applications
+  - ASG only: 
+      great for non-web apps in production (workers, etc..)
+
+----
+
+
+''''
+
+----
+====== Beanstalk Environments ======
+----
+image::https://user-images.githubusercontent.com/35751560/177274783-d7b4370f-1a49-4891-80a5-5234eaeb8d31.png[]
+
+
+''''
+
+----
+====== Web Server vs Worker Environment ======
+
+- If your application performs tasks that are long to complete, offload these tasks to a dedicated worker environment
+- Decoupling your application into two tiers is common
+- Example: 
+    processing a video, generating a zip file, etc
+- You can define periodic tasks in a file cron.yaml
+
+----
+image::https://user-images.githubusercontent.com/35751560/177282153-83f5b681-f728-42d3-a6bd-9a5ba5a82b36.png[]
+''''
+----
+====== Elastic Beanstalk Deployment Blue / Green ======
+
+- Not a “direct feature” of Elastic Beanstalk
+- Zero downtime and release facility
+
+- Create a new “stage” environment and deploy v2 there
+- The new environment (green) can be validated independently and roll back if issues
+- Route 53 can be setup using weighted policies to redirect a little bit of traffic to the stage environment
+- Using Beanstalk, “swap URLs” (DNS swap) when done with the environment test
+
+----
+image::https://user-images.githubusercontent.com/35751560/177282442-c8df2a42-2fd0-49c8-8a7b-f5f7d5496de4.png[]
+
 ## 12-90-OpsWorks
+page 474
+----
+====== AWS OpsWorks ======
+
+- Chef & Puppet help you perform server configuration automatically, or repetitive actions
+    ※ 3rd party
+- They work great with EC2 & On Premise VM
+- AWS OpsWorks = Managed Chef & Puppet
+- It’s an alternative to AWS SSM
+
+- If you’re already using cookbooks (chef) on premise, OpsWorks is good
+- Migrating from other tech to OpsWorks or vice–versa is not easy
+
+----
+
+
+''''
+----
+====== Quick word on Chef / Puppet ======
+
+- They help with managing configuration as code
+- Helps in having consistent deployments
+- Works with Linux / Windows
+- Can automate: 
+    user accounts, cron, ntp, packages, services…
+
+- They leverage “Recipes”, “Cookbooks” or ”Manifests”
+  ※ if see these Keyword , think about OpsWork
+
+- Chef / Puppet have similarities with SSM / Beanstalk / CloudFormation
+  but they’re open-source tools that work cross-cloud
+
+----
+
+
+''''
+----
+====== OpsWorks Architecture ======
+----
+image::https://user-images.githubusercontent.com/35751560/177284601-1541320b-16de-40b7-92a4-74b5d1d38e96.png[]
+
 ## 12-91-CodeDeploy
+page 477
+
+----
+====== AWS CodeDeploy ======
+
+We want to deploy our application automatically to many EC2 instances
+
+These instances are not managed by Elastic Beanstalk
+
+There are several ways to handle deployments using open source tools 
+  (Ansible, Terraform, Chef, Puppet, etc…)
+
+We can use the managed Service AWS CodeDeploy
+CodeDeploy can deploy to: 
+  EC2, ASG, ECS & Lambda
+
+----
+
+
+''''
+----
+====== CodeDeploy to EC2 ======
+
+- Define how to deploy the application 
+  using appspec.yml + deployment strategy
+
+- Will do in-place update to your fleet of EC2 instances
+
+- Can use hooks to verify the deployment after each deployment phase
+
+----
+image::https://user-images.githubusercontent.com/35751560/177297204-1f6f43c4-8d42-42a7-be01-0b95a5d9b9ee.png[]
+
+
+
+''''
+
+----
+====== CodeDeploy to ASG ======
+
+In place updates:
+  - Updates current existing EC2 instances
+  - Instances newly created by an ASG will also get automated deployments
+
+Blue / green deployment:
+  - A new auto-scaling group is created (settings are copied)
+  - Choose how long to keep the old instances
+  - Must be using an ELB
+
+----
+image::https://user-images.githubusercontent.com/35751560/177297587-b7162e2b-07d3-4eac-8b81-ca018b55e966.png[]
+
+''''
+----
+====== CodeDeploy to AWS Lambda ======
+
+- Traffic Shifting feature 
+- Pre and Post traffic hooks features to validate deployment
+  (before the traffic shift startsand after it ends)
+- Easy & automated rollback using CloudWatch Alarms
+- SAM framework natively uses CodeDeploy
+
+----
+image::https://user-images.githubusercontent.com/35751560/177298810-8023e626-79d4-4878-b723-5ae0ac117b0f.png[]
+
+''''
+
+
+----
+====== CodeDeploy to ECS ======
+
+- Support for Blue/Green deployments for Amazon ECS and AWS Fargate
+- Setup is done within the ECS service definition
+- A new task set is created, and traffic is re-routed to the new task test.
+- Then if everything is stable for X minutes, the old task set is terminated 
+  (so you have time to notice issues)
+
+----
+image::https://user-images.githubusercontent.com/35751560/177299071-029d1bd1-f0aa-43b8-b9bd-b9b5adfb454a.png[]
+
 ## 12-92-CloudFormation
+page 482
+
+----
+====== AWS CloudFormation ======
+
+Infrastructure as code (IaC) in AWS
+Portability of stacks across multiple accounts and regions
+
+Backbone of the Elastic Beanstalk service
+Backbone of the Service Catalog service
+Backbone of the SAM (Serverless Application Model) framework
+
+Must-know service as a developer / sysops / devops
+
+----
+
+''''
+
+----
+====== CloudFormation & ASG ======
+
+CloudFormation manages the ASG, not the underlying EC2
+
+- You can define “success conditions” 
+  for the launch of your EC2 instances using a CreationPolicy
+
+- You can define “update strategies” 
+  for the update of your EC2 instances using an UpdatePolicy
+
+To update the underlying EC2 in an ASG, 
+you have to create a new launch configuration / launch template 
+and use an UpdatePolicy
+
+----
+image::https://user-images.githubusercontent.com/35751560/177304540-f837f093-5f71-4ef0-ad9c-1775ba1d42f6.png[]
+
+''''
+----
+====== Retaining Data on Deletes ======
+
+You can put a DeletionPolicy 
+  on any resource to control what happens 
+  when the CloudFormation template is deleted
+
+DeletionPolicy=Retain:
+  Specify on resources to preserve / backup in case of CloudFormation deletes
+  To keep a resource, specify Retain 
+    (works for any resource / nested stack)
+
+DeletionPolicy=Snapshot:
+  EBS Volume, ElastiCache Cluster, ElastiCache ReplicationGroup
+  RDS DBInstance, RDS DBCluster, Redshift Cluster
+
+DeletePolicy=Delete (default behavior):
+  Note: for AWS::RDS::DBCluster resources, the default policy is Snapshot
+  Note: to delete an S3 bucket, you need to first empty the bucket of its content
+
+----
+
+
+''''
+
+----
+====== CloudFormation and IAM ======
+
+When deploying a CloudFormation stack
+  1. it uses the permissions of our own IAM principal
+  2. OR assign an IAM role to the stack that can perform the actions
+
+If you create IAM resources (using CloudFormation), 
+  you need to explicitly provide a “capability”
+  to CloudFormation CAPABILITY_IAM and CAPABILITY_NAMED_IAM
+
+----
+
+''''
+
+----
+====== CloudFormation Custom Resources (Lambda) ======
+
+You can define a Custom Resource in CloudFormation to address any of these
+
+use cases:
+  An AWS resource is not yet supported (new service for example)
+  An on-premises resource
+  Emptying an S3 bucket before being deleted
+  Fetch an AMI id
+  
+  Anything you want…!
+
+----
+image::https://user-images.githubusercontent.com/35751560/177306487-491251c4-e39e-4821-8b8c-4b8919f63544.png[]
+
+''''
+
+----
+====== CloudFormation – Cross vs Nested Stacks ======
+----
+----
+Cross Stacks
+  - Helpful when stacks have different lifecycles
+  - Use Outputs Export and Fn::ImportValue
+  - When you need to pass export values to
+  - many stacks (VPC Id, etc…)
+----
+image::https://user-images.githubusercontent.com/35751560/177307196-2a0fa468-6692-444d-81a6-5a3433fca9bc.png[]
+
+----
+Nested Stacks
+  - Helpful when components must be re-used
+  - Ex: re-use how to properly configure an Application Load Balancer
+  - The nested stack only is important to the
+  - higher level stack (it’s not shared)
+----
+image::https://user-images.githubusercontent.com/35751560/177307345-3650f88d-1b42-45bc-95b7-2a14978e1132.png[]
+
+''''
+----
+====== CloudFormation – Others Concepts ======
+
+- CloudFormer
+    Create an AWS CloudFormation template from existing AWS resources
+
+- ChangeSets
+    Generate & Preview the CloudFormation changes before they get applied
+
+- StackSets
+    Deploy a CloudFormation stack across multiple accounts and regions
+
+- Stack Policies
+    Prevent accidental updates / deletes to stack resources
+
+----
+
+
+''''
+----
+====== CloudFormation – Integration with Secrets Manager ======
+----
+image::https://user-images.githubusercontent.com/35751560/177307643-b902ca24-8796-43eb-89b6-526a6657bf6a.png[]
+
+
 ## 12-93-Service Catalog
+page 490
+----
+====== AWS Service Catalog ======
+
+- Users that are new to AWS have too many options, 
+  and may create stacks that are not compliant / in line with the rest of the organization
+
+- Some users just want a quick self-service portal 
+  to launch a set of authorized products pre-defined by admins
+
+- Includes: 
+    virtual machines, databases, storage options, etc…
+
+- Enter AWS Service Catalog!
+
+----
+
+''''
+
+----
+====== Service Catalog diagram ======
+----
+image::https://user-images.githubusercontent.com/35751560/177309961-9be81302-8c58-4998-88e0-060609b90a78.png[]
+
+''''
+
+----
+====== AWS Service Catalog ======
+
+- Create and manage catalogs of IT services that are approved on AWS
+
+- The “products” are CloudFormation templates
+- Ex: 
+    Virtual machine images, Servers, 
+    Software, Databases, Regions, IP address ranges
+
+- CloudFormation helps ensure consistency, and standardization by Admins
+
+- They are assigned to Portfolios (teams)
+- Teams are presented a self-service portal where they can launch the products
+
+- All the deployed products are centrally managed deployed services
+- Helps with governance, compliance, and consistency
+
+- Can give user access to launching products without requiring deep AWS knowledge
+- Integrations with “self-service portals” such as ServiceNow
+
+----
+
+
+
 ## 12-94-SAM - Serverless Application Model
+page 493
+----
+====== AWS SAM - Serverless Application Model ======
+
+SAM = Serverless Application Model
+Framework for developing and deploying serverless applications
+
+All the configuration is YAML code. 
+Examples:
+  - Lambda Functions (AWS::Serverless::Function)
+  - DynamoDB tables (AWS::Serverless::SimpleTable)
+  - API Gateway (AWS::Serverless::API)
+  - StepFunction - State Machine (AWS::Serverless::StateMachine)
+
+SAM can help you to run Lambda, API Gateway, DynamoDB locally
+
+SAM can use CodeDeploy to deploy Lambda functions (traffic shifting)
+Leverages CloudFormation in the backend
+
+----
+
+
+''''
+
+----
+====== CICD Architecture for SAM ======
+----
+image::https://user-images.githubusercontent.com/35751560/177340238-3e88ba88-7dfd-4b7b-bb31-e18e2c000a77.png[]
+
+''''
+
+
 ## 12-95-AWS CDK - Cloud Development Kit
+page 495
+
+----
+====== AWS Cloud Development Kit (CDK) ======
+
+Define your cloud infrastructure using a familiar language:
+  - JavaScript/TypeScript, Python, Java, and .NET
+
+The code is “compiled” into a CloudFormation template (JSON/YAML)
+
+You can therefore deploy infrastructure and application runtime code together
+  - Great for Lambda functions
+  - Great for Docker containers in ECS / EKS
+
+----
+image::https://user-images.githubusercontent.com/35751560/177341141-610d78ee-08ab-485c-8d65-bd21ab5165c8.png[]
+
+''''
+----
+====== CDK Example ======
+----
+image::https://user-images.githubusercontent.com/35751560/177341233-2aae375d-616e-4152-86dc-481bd108379e.png[]
+
 ## 12-96-Deployment Comparisons
+page 497
+
+----
+====== Deployment Options ======
+
+- Vanilla EC2 with User Data (just for the first launch)
+
+- Build an AMI for things that are slow to install (runtimes, updates, tools), 
+  and use EC2 user data for quick runtime setup
+
+- Auto Scaling Group with launch template (AMI)
+
+- CodeDeploy 
+  (no new AMI – application deployments)
+    In-place on EC2
+    In-place on ASG
+    New instances on ASG
+    Traffic shifting for AWS Lambda
+    New task set for ECS + traffic shifting
+
+- Elastic Beanstalk
+    In-place all at once upgrades
+    Rolling upgrades (with or without additional instances)
+    Immutable upgrades (new instances)
+    Blue / Green (entirely new stack)
+
+- OpsWorks
+    For chef / puppet stacks only
+    Can manage ELB and EC2 instances
+    Cannot manage an ASG
+
+- SAM Framework
+    Leverages CloudFormation & CodeDeploy
+
+- CDK
+    Manage infra with a programming language
+    Leverages CloudFormation
+
+----
+
+
 ## 12-97-AWS Systems Manager - SSM
+page 498
 
 ----
-====== AAAAAA ======
+====== AWS Systems Manager Overview ======
 
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
+- Helps you manage your EC2 and on-premises systems at scale
+- Get operational insights about the state of your infrastructure
+- Easily detect problems
+- Patching automation for enhanced compliance
+- Works for both Windows and Linux OS
+- Integrated with CloudWatch metrics / dashboards
+- Integrated with AWS Config
+- Free service
 
 ----
-====== AAAAAA ======
 
 
-----
-image::[]
-
+''''
 
 ----
-====== AAAAAA ======
+====== AWS Systems Manager Features ======
 
+Resource Groups
 
-----
-image::[]
+Insights:
+  - Insights Dashboard
+  - Inventory: discover and audit the software installed
+  - Compliance
 
+Parameter Store
 
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
+Action:
+  - Automation (shut down EC2, create AMIs)
+  - Run Command
+  - Session Manager
+  - Patch Manager
+  - Maintenance Windows
+  - State Manager: define and maintaining configuration of OS and applications
 
 ----
-====== AAAAAA ======
 
+
+''''
+----
+====== How Systems Manager works ======
+
+- We need to install the SSM agent onto the systems we control
+
+- Installed by default on Amazon Linux AMI & some Ubuntu AMI
+
+- If an instance can’t be controlled with SSM, 
+  it’s probably an issue with the SSM agent!
+
+- Make sure the EC2 instanceshave a proper IAM role to allow SSM actions
 
 ----
-image::[]
+image::https://user-images.githubusercontent.com/35751560/177348199-3eeb6e6e-5a6b-4388-88db-c8d45540a86e.png[]
 
+''''
+----
+====== AWS Systems Manager Run Command ======
+
+- Execute a document (= script) 
+  or just run a command
+
+- Run command across multiple instances 
+  (using resource groups)
+
+- Rate Control / Error Control 
+- Integrated with IAM & CloudTrail 
+- No need for SSH 
+
+- Results in the console
+----
+image::https://user-images.githubusercontent.com/35751560/177348523-56fb34d0-aa74-475b-89ad-c25ebf26af90.png[]
+
+''''
+----
+====== SSM Patch Manager – Predefined Patch Baselines ======
+
+Defines which patches should or shouldn’t be installed on your instances
+
+Linux:
+  - AWS-AmazonLinux2DefaultPatchBaseline
+  - AWS-CentOSDefaultPatchBaseline
+  - AWS-RedHatDefaultPatchBaseline
+  - AWS-SuseDefaultPatchBaseline
+  - AWS-UbuntuDefaultPatchBaseline
+
+Windows: 
+(patches are auto-approved 7 days after the release)
+  - AWS-DefaultPatchBaseline: 
+      install OS patch CriticalUpdates & SecurityUpdates
+  - AWS-WindowsPredefinedPatchBaseline-OS: 
+      same as “AWS-DefaultPatchBaseline”
+  - AWS-WindowsPredefinedPatchBaseline-OS-Applications: 
+      also updates Microsoft applications
+
+Can define your own custom patch baselines as well (OS, classification, severity…)
 
 ----
-====== AAAAAA ======
 
+
+''''
+----
+====== SSM Patch Managers – Steps ======
+
+1. Define a patch baseline to use 
+   (or multiple if you have multiple environments)
+
+2. Define patch groups: define based on tags, 
+     example : different environments (dev, test, prod) – use tag Patch Group
+     
+3. Define Maintenance Windows
+   (schedule, duration, registered targets/patch groups and registered tasks)
+
+4. Add the AWS-RunPatchBaseline Run Command
+   as part of the registered tasks of the Maintenance Window
+   (works cross platform Linux & Windows)
+
+5. Define Rate Control (concurrency & error threshold) for the task
+
+6. Monitor Patch Compliance using SSM Inventory
+
+
+※ view below block for more information
+https://aws.amazon.com/jp/blogs/mt/patching-your-windows-ec2-instances-using-aws-systems-manager-patch-manager/
+----
+image::https://user-images.githubusercontent.com/35751560/177349688-996ada72-b1d0-4773-9e0b-4387f34eaffa.png[]
+
+''''
+----
+====== AWS Parameter Store ======
+
+- Secure storage for configuration and secrets
+- Optional Seamless Encryption using KMS
+- Serverless, scalable, durable, easy SDK, free
+- Version tracking of configurations / secrets
+- Configuration management using path & IAM
+- Notifications with CloudWatch Events
+- Integration with CloudFormation
+- Can retrieve secrets from Secrets Manager using the SSM Parameter Store API
 
 ----
-image::[]
+image::https://user-images.githubusercontent.com/35751560/177349960-76683231-5bf2-4a6a-89ff-70ba157581d9.png[]
 
-
+''''
 ----
-====== AAAAAA ======
-
-
+====== AWS Parameter Store Hierarchy ======
 ----
-image::[]
+image::https://user-images.githubusercontent.com/35751560/177350106-090b0931-5663-4a92-b65f-5c0b32ef101f.png[]
 
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
 

@@ -1,4 +1,31 @@
 up load a image to github
+# [SAP]-12-Deployment & Instance Management
+![image](https://user-images.githubusercontent.com/35751560/177274783-d7b4370f-1a49-4891-80a5-5234eaeb8d31.png)
+![image](https://user-images.githubusercontent.com/35751560/177282153-83f5b681-f728-42d3-a6bd-9a5ba5a82b36.png)
+![image](https://user-images.githubusercontent.com/35751560/177282442-c8df2a42-2fd0-49c8-8a7b-f5f7d5496de4.png)
+![image](https://user-images.githubusercontent.com/35751560/177284601-1541320b-16de-40b7-92a4-74b5d1d38e96.png)
+![image](https://user-images.githubusercontent.com/35751560/177297204-1f6f43c4-8d42-42a7-be01-0b95a5d9b9ee.png)
+![image](https://user-images.githubusercontent.com/35751560/177297587-b7162e2b-07d3-4eac-8b81-ca018b55e966.png)
+![image](https://user-images.githubusercontent.com/35751560/177298810-8023e626-79d4-4878-b723-5ae0ac117b0f.png)
+![image](https://user-images.githubusercontent.com/35751560/177299071-029d1bd1-f0aa-43b8-b9bd-b9b5adfb454a.png)
+![image](https://user-images.githubusercontent.com/35751560/177304540-f837f093-5f71-4ef0-ad9c-1775ba1d42f6.png)
+![image](https://user-images.githubusercontent.com/35751560/177306487-491251c4-e39e-4821-8b8c-4b8919f63544.png)
+![image](https://user-images.githubusercontent.com/35751560/177307196-2a0fa468-6692-444d-81a6-5a3433fca9bc.png)
+![image](https://user-images.githubusercontent.com/35751560/177307345-3650f88d-1b42-45bc-95b7-2a14978e1132.png)
+![image](https://user-images.githubusercontent.com/35751560/177307643-b902ca24-8796-43eb-89b6-526a6657bf6a.png)
+![image](https://user-images.githubusercontent.com/35751560/177309961-9be81302-8c58-4998-88e0-060609b90a78.png)
+![image](https://user-images.githubusercontent.com/35751560/177340238-3e88ba88-7dfd-4b7b-bb31-e18e2c000a77.png)
+![image](https://user-images.githubusercontent.com/35751560/177341141-610d78ee-08ab-485c-8d65-bd21ab5165c8.png)
+![image](https://user-images.githubusercontent.com/35751560/177341233-2aae375d-616e-4152-86dc-481bd108379e.png)
+![image](https://user-images.githubusercontent.com/35751560/177348199-3eeb6e6e-5a6b-4388-88db-c8d45540a86e.png)
+![image](https://user-images.githubusercontent.com/35751560/177348523-56fb34d0-aa74-475b-89ad-c25ebf26af90.png)
+
+![image](https://user-images.githubusercontent.com/35751560/177349688-996ada72-b1d0-4773-9e0b-4387f34eaffa.png)
+![image](https://user-images.githubusercontent.com/35751560/177349960-76683231-5bf2-4a6a-89ff-70ba157581d9.png)
+![image](https://user-images.githubusercontent.com/35751560/177350106-090b0931-5663-4a92-b65f-5c0b32ef101f.png)
+
+
+
 
 # [SAP]-11-monitoring
 ![image](https://user-images.githubusercontent.com/35751560/176338693-baef2263-feb0-4404-9260-1ea4b5a373a2.png)

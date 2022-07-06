@@ -1,4 +1,49 @@
 up load a image to github
+
+# [SAP]-14-Migrantion
+![image](https://user-images.githubusercontent.com/35751560/177475799-f9dda804-55f9-4c77-9e7e-09a57f1f281a.png)
+![image](https://user-images.githubusercontent.com/35751560/177491374-7bd837b4-eeaa-4524-8cde-09ebe207cdb5.png)
+![image](https://user-images.githubusercontent.com/35751560/177495905-bd2e0859-9f66-4577-ad4c-d9a1935b7d04.png)
+![image](https://user-images.githubusercontent.com/35751560/177496104-aad765c3-472c-4ae1-804c-c3e8bdfdc3d5.png)
+![image](https://user-images.githubusercontent.com/35751560/177496648-5028989d-3abc-49d9-a089-18fb37b70c40.png)
+![image](https://user-images.githubusercontent.com/35751560/177496803-fcee6270-8e38-4b50-b48e-ce6aa8683524.png)
+![image](https://user-images.githubusercontent.com/35751560/177496882-6735d136-7d9c-4b4b-b49f-44cf022b1a96.png)
+![image](https://user-images.githubusercontent.com/35751560/177497332-6348d833-c317-4b48-ba4e-6faee32040b1.png)
+![image](https://user-images.githubusercontent.com/35751560/177498133-8898b7dd-9376-4733-9c99-56924c5cd956.png)
+![image](https://user-images.githubusercontent.com/35751560/177566165-f668e051-a8ed-4163-b0f6-6dfe62115c69.png)
+![image](https://user-images.githubusercontent.com/35751560/177566336-a11795d9-c295-42b1-95a1-d5434591226d.png)
+![image](https://user-images.githubusercontent.com/35751560/177566518-faab06ea-d171-4905-8218-db2670e92bf5.png)
+![image](https://user-images.githubusercontent.com/35751560/177566982-8501c923-3c88-4499-a9f9-3fd332dd8647.png)
+![image](https://user-images.githubusercontent.com/35751560/177567104-582f4e88-f056-47dc-94ea-d5378c4b6778.png)
+![image](https://user-images.githubusercontent.com/35751560/177567558-d584b67c-5656-49b7-a936-382f46a61880.png)
+![image](https://user-images.githubusercontent.com/35751560/177567733-219ef4ce-7923-4a63-a657-88acb4819263.png)
+![image](https://user-images.githubusercontent.com/35751560/177569090-2f8aa58b-ab0c-4b02-94f0-589ed1ec347c.png)
+![image](https://user-images.githubusercontent.com/35751560/177575340-05a40364-11a1-4de9-9b70-fbfc44a0cd9b.png)
+![image](https://user-images.githubusercontent.com/35751560/177580551-3eece7cf-b1a0-4015-8180-23a64d7cee0b.png)
+![image](https://user-images.githubusercontent.com/35751560/177580712-9e5bd962-82c9-4855-8add-98fbd269160b.png)
+![image](https://user-images.githubusercontent.com/35751560/177580807-fca3cd99-5119-4cd8-95f7-4b3834cd77da.png)
+![image](https://user-images.githubusercontent.com/35751560/177580946-83b8c8ec-74c5-43ca-bf30-f19c61f30cb3.png)
+![image](https://user-images.githubusercontent.com/35751560/177581126-aa48bc49-7e2d-4a7e-8b89-ced4458cb250.png)
+![image](https://user-images.githubusercontent.com/35751560/177581293-4a7bb47e-87e4-49ab-bffc-51a951e53416.png)
+![image](https://user-images.githubusercontent.com/35751560/177581390-c50d1de0-2a16-4ca8-aa8c-a5578db78c25.png)
+![image](https://user-images.githubusercontent.com/35751560/177586152-fe7130b4-305a-4015-bda6-8e6adf29948a.png)
+![image](https://user-images.githubusercontent.com/35751560/177587065-c39c010b-e1fb-4c28-8952-51207a2fb540.png)
+![image](https://user-images.githubusercontent.com/35751560/177587267-c4e6530b-3e6e-4e97-ad54-bc6ec6248b42.png)
+
+
+# [SAP]-13-Cost Control
+![image](https://user-images.githubusercontent.com/35751560/177377910-77d29df7-3321-4cd4-a851-3e9326796e11.png)
+![image](https://user-images.githubusercontent.com/35751560/177383162-ffdc73ea-ba5d-4fef-9850-df8983b56cf9.png)
+![image](https://user-images.githubusercontent.com/35751560/177383474-1a34ca9e-23c4-4cdc-ad22-9d4f14077f5a.png)
+![image](https://user-images.githubusercontent.com/35751560/177389156-2a6866fc-b636-48db-9f3f-bb440dc391f1.png)
+![image](https://user-images.githubusercontent.com/35751560/177389301-56e0b513-1bdb-4489-9cc7-4a47a6a98aaa.png)
+![image](https://user-images.githubusercontent.com/35751560/177390268-32a4481b-1eec-4315-9dc2-d8c8abd804a1.png)
+
+
+
+
+
+
 # [SAP]-12-Deployment & Instance Management
 ![image](https://user-images.githubusercontent.com/35751560/177274783-d7b4370f-1a49-4891-80a5-5234eaeb8d31.png)
 ![image](https://user-images.githubusercontent.com/35751560/177282153-83f5b681-f728-42d3-a6bd-9a5ba5a82b36.png)

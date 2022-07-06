@@ -1,109 +1,828 @@
 
 
 ## 14-105-Cloud Migrations - The 6R
+page 528
+
+----
+====== Cloud Migration: The 6R ======
+From: https://aws.amazon.com/blogs/enterprise-strategy/6-strategies-formigrating-applications-to-the-cloud/
+
+----
+image::https://user-images.githubusercontent.com/35751560/177475799-f9dda804-55f9-4c77-9e7e-09a57f1f281a.png[]
+
+''''
+
+----
+====== Cloud Migration: The 6R ======
+----
+----
+Rehosting: “lift and shift”
+  - Simple migrations by re-hosting on AWS 
+    (applications, databases, data…)
+  - No cloud optimizations being done, application is migrated as is
+  - Could save as much as 30% on cost
+  - Example: 
+      Migrate using AWS VM Import/Export, AWS Server Migration Service
+----
+----
+Replatforming:
+  - Example: 
+      migrate your database to RDS
+      migrate your application to Elastic Beanstalk (Java with Tomcat)
+  - Not changing the core architecture, but leverage some cloud optimizations
+----
+----
+Repurchase:“drop and shop”
+  - Moving to a different product while moving to the cloud
+  - Often you move to a SaaS platform
+  - Expensive in the short term, but quick to deploy
+  - Example: 
+      CRM to Salesforce.com, HR to Workday, CMS to Drupal
+----
+----
+Refactoring / Re-architecting:
+  - Reimagining how the application is architected using Cloud Native features
+  - Driven by the need of the business to add features, scale, performance
+  - Example: 
+      move an application to Serverless architectures, use AWS S3
+----
+----
+Retire
+  - Turn off things you don’t need (maybe as a result of Re-architecting)
+  - Helps with reducing the surface areas for attacks (more security)
+  - Save cost, maybe up to 10% to 20%
+  - Focus your attention on resources that must be maintained
+----
+----
+Retain
+  - Do nothing for now (for simplicity, cost reason, importance…)
+  - It’s still a decision to make in a Cloud Migration
+----
+
+
 ## 14-106-Storage Gateway
+page 532
+----
+====== AWS Storage Gateway ======
+
+Bridge between on-premises data and cloud data in S3
+
+Use cases: 
+  - disaster recovery, 
+  - backup &restore, 
+  - tiered storage
+    
+4 types of Storage Gateway:
+  - File Gateway
+  - Volume Gateway
+  - Tape Gateway
+  - Amazon FSx File Gateway
+
+Exam Tip: 
+  You need to know the differences between all 4!
+
+----
+image::https://user-images.githubusercontent.com/35751560/177491374-7bd837b4-eeaa-4524-8cde-09ebe207cdb5.png[]
+''''
+
+----
+====== File Gateway ======
+
+- File Gateway appliance is a virtual machine 
+  to bridge between your NFS and S3
+
+- Metadata and directory structure are preserved 
+- Configured S3 buckets are accessible using the NFS and SMB protocol
+- Each File Gateway should have an IAM role to access S3
+- Most recently used data is cached in the file gateway
+- Can be mounted on many servers 
+
+- Whitepaper:
+  https://d0.awsstatic.com/whitepapers/aws-storage-gateway-file-gateway-for-hybrid-architectures.pdf
+
+----
+image::https://user-images.githubusercontent.com/35751560/177496104-aad765c3-472c-4ae1-804c-c3e8bdfdc3d5.png[]
+''''
+
+----
+====== File Gateway: Extensions ======
+----
+image::https://user-images.githubusercontent.com/35751560/177496648-5028989d-3abc-49d9-a089-18fb37b70c40.png[]
+''''
+
+
+----
+====== File Gateway: Read Only Replicas ======
+----
+image::https://user-images.githubusercontent.com/35751560/177496803-fcee6270-8e38-4b50-b48e-ce6aa8683524.png[]
+''''
+
+----
+====== File Gateway: Backup and Lifecycle Policies ======
+----
+image::https://user-images.githubusercontent.com/35751560/177496882-6735d136-7d9c-4b4b-b49f-44cf022b1a96.png[]
+''''
+
+----
+====== File Architectures: Other possibilities ======
+
+Amazon S3 Object Versioning
+  - Ability to store multiple object versions as they are modified
+  - Helpful to restore a file to a previous version
+  - Could restore an entire file system to a previous version
+  - Must use the “RefreshCache” API on the Gateway to be notified of restore
+
+Amazon S3 Object Lock
+  - Enables to have the File Gateway for Write Once Read Many (WORM) data
+  - If there are file modifications or renames in the file share clients, 
+    the file gateway creates a new version of the object without affecting priori versions, 
+    and the original locked version will remain unchanged
+
+----
+
+''''
+
+
+----
+====== Volume Gateway ======
+
+- Block storage using iSCSI protocol backed by S3
+
+- Cached volumes: 
+    low latency access to most recent data, full data on S3
+- Stored volumes: 
+    entire dataset is on premise, scheduled backups to S3
+
+- Can create EBS snapshots from the volumes and restore as EBS!
+  ※ you are not able to view the files inside , unless restore the entirely as a EBS
+- Up to 32 volumes per gateway
+
+- Each volume 
+    up to 32TB in cached mode (1PB per Gateway)
+    up to 16 TB in stored mode (512TB per Gateway)
+
+----
+image::https://user-images.githubusercontent.com/35751560/177497332-6348d833-c317-4b48-ba4e-6faee32040b1.png[]
+''''
+
+----
+====== Tape Gateway ======
+
+- Some companies have backup processes using physical tapes (!)
+
+- With Tape Gateway, companies use the same processes but in the cloud
+
+- Virtual Tape Library (VTL) backed by Amazon S3 and Glacier
+
+- Back up data using existing tape-based processes (and iSCSI interface)
+
+- Works with leading backup software vendors
+
+- You can’t access single file within tapes. 
+  You need to restore the tape entirely
+
+----
+
+''''
+
+----
+====== Amazon FSx File Gateway ======
+
+- Native access to Amazon FSx for Windows File Server
+- Local cache for frequently accessed data
+- Windows native compatibility (SMB, NTFS, Active Directory...)
+- Useful for group file shares and home directories
+
+----
+image::https://user-images.githubusercontent.com/35751560/177498133-8898b7dd-9376-4733-9c99-56924c5cd956.png[]
+''''
+
+
 ## 14-107-Snow Family
+page 541
+
+----
+====== AWS Snow Family ======
+- Highly-secure, 
+  portable devices to collect and process data at the edge, 
+  and migrate data into and out of AWS
+
+----
+image::https://user-images.githubusercontent.com/35751560/177566165-f668e051-a8ed-4163-b0f6-6dfe62115c69.png[]
+''''
+
+----
+====== Data Migrations with AWS Snow Family ======
+
+Challenges:
+- Limited connectivity
+- Limited bandwidth
+- High network cost
+- Shared bandwidth (can’t maximize the line)
+- Connection stability
+
+AWS Snow Family: 
+  offline devices to perform data migrations
+  If it takes more than a week to transfer over the network, use Snowball devices!
+
+----
+image::https://user-images.githubusercontent.com/35751560/177566336-a11795d9-c295-42b1-95a1-d5434591226d.png[]
+''''
+
+
+----
+====== Diagrams ======
+----
+image::https://user-images.githubusercontent.com/35751560/177566518-faab06ea-d171-4905-8218-db2670e92bf5.png[]
+''''
+
+----
+====== Snowball Edge (for data transfers) ======
+
+- Physical data transport solution: 
+    move TBs or PBs of data in or out of AWS
+
+- Alternative to moving data over the network 
+  (and paying network fees)
+
+- Pay per data transfer job 
+- Provide block storage and Amazon S3-compatible object storage
+
+- Snowball Edge Storage Optimized 
+      80 TB of HDD capacity for block volume and S3 compatible object storage
+- Snowball Edge Compute Optimized 
+      42 TB of HDD capacity for block volume and S3 compatible object storage
+      
+- Use cases:  
+    large data cloud migrations, 
+    DC decommission, 
+    disaster recovery
+
+----
+image::https://user-images.githubusercontent.com/35751560/177566982-8501c923-3c88-4499-a9f9-3fd332dd8647.png[]
+''''
+
+
+----
+====== AWS Snowcone ======
+
+- Small, portable computing, anywhere, 
+  rugged & secure, withstands harsh environments
+
+- Light (4.5 pounds, 2.1 kg) 
+
+- Device used for edge computing, 
+  storage, and data transfer
+
+- 8 TBs of usable storage 
+
+- Use Snowcone where Snowball does not fit
+  (space-constrained environment)
+
+- Must provide your own battery / cables 
+- Can be sent back to AWS offline, 
+  or connect it to internet and use AWS DataSync to send data
+
+----
+image::https://user-images.githubusercontent.com/35751560/177567104-582f4e88-f056-47dc-94ea-d5378c4b6778.png[]
+''''
+
+----
+====== AWS Snowmobile ======
+
+- Transfer exabytes of data (1 EB = 1,000 PB = 1,000,000 TBs)
+
+- Each Snowmobile has 100 PB of capacity (use multiple in parallel)
+
+- High security: 
+    temperature controlled, GPS, 24/7 video surveillance
+
+- Better than Snowball if you transfer more than 10 PB
+
+----
+image::https://user-images.githubusercontent.com/35751560/177567558-d584b67c-5656-49b7-a936-382f46a61880.png[]
+''''
+
+----
+====== AWS Snow Family for Data Migrations ======
+----
+image::https://user-images.githubusercontent.com/35751560/177567733-219ef4ce-7923-4a63-a657-88acb4819263.png[]
+''''
+
+
+----
+====== Snow Family – Usage Process ======
+
+1. Request Snowball devices from the AWS console for delivery
+
+2. Install the snowball client / AWS OpsHub on your servers
+
+3. Connect the snowball to your servers and copy files using the client
+
+4. Ship back the device when you’re done 
+   (goes to the right AWS facility)
+
+5. Data will be loaded into an S3 bucket
+
+6. Snowball is completely wiped
+
+----
+
+''''
+
+----
+====== What is Edge Computing? ======
+
+Process data while it’s being created on an edge location
+  - A truck on the road, 
+  - a ship on the sea, 
+  - a mining station underground
+  ...
+
+These locations may have
+- Limited / no internet access
+- Limited / no easy access to computing power
+
+We setup a Snowball Edge / Snowcone device to do edge computing
+
+Use cases of Edge Computing:
+  - Preprocess data
+  - Machine learning at the edge
+  - Transcoding media streams
+
+Eventually (if need be) we can ship back the device to AWS 
+(for transferring data for example)
+
+----
+
+''''
+
+----
+====== Snow Family – Edge Computing ======
+
+Snowcone (smaller)
+  - 2 CPUs, 4 GB of memory, wired or wireless access
+  - USB-C power using a cord or the optional battery
+
+Snowball Edge – Compute Optimized
+  - 52 vCPUs, 208 GiB of RAM
+  - Optional GPU 
+    (useful for video processing or machine learning)
+  - 42 TB usable storage
+
+Snowball Edge – Storage Optimized
+  - Up to 40 vCPUs, 80 GiB of RAM
+  - Object storage clustering available
+
+All: 
+  Can run EC2 Instances & AWS Lambda functions 
+  (using AWS IoT Greengrass)
+
+Long-term deployment options: 
+  1 and 3 years discounted pricing
+
+----
+
+''''
+
+----
+====== AWS OpsHub ======
+
+Historically, to use Snow Family devices, you needed a CLI 
+  (Command Line Interface tool)
+
+Today, you can use AWS OpsHub to manage your Snow Family Device
+  (a software you install on your computer / laptop) 
+  - Unlocking and configuring single or clustered devices
+  - Transferring files
+  - Launching and managing instances running on Snow Family Devices
+  - Monitor device metrics 
+    (storage capacity, active instances on your device)
+  - Launch compatible AWS services on your devices
+    (ex: Amazon EC2 instances, AWS DataSync, Network File System (NFS))
+
+https://aws.amazon.com/blogs/aws/aws-snowball-edge-update/
+
+----
+image::https://user-images.githubusercontent.com/35751560/177569090-2f8aa58b-ab0c-4b02-94f0-589ed1ec347c.png[]
+
 ## 14-108-Snow Family - Improving Performance
+page 552
+
+----
+====== Snow Family – Improving Transfer Performance ======
+
+Most impactful to least:
+  - Perform multiple write operations at one time - from multiple terminals
+  - Transfer small files in batches – zip up small files until at least 1MB
+  - Don't perform other operations on files during transfer
+  - Reduce local network use
+  - Eliminate unnecessary hops – directly connect to the computer
+
+The data transfer rate using the file interface 
+is typically between 25 MB/s and 40 MB/s. 
+
+If you need to transfer data faster than this, 
+use the Amazon S3 Adapter for Snowball, 
+which has a data transfer rate typically between 250 MB/s and 400 MB/s
+
+----
+
+''''
+
 ## 14-109-AWS DMS - Database Migration Services
+page 553
+
+
+----
+====== DMS – Database Migration Service ======
+
+Quickly and securely migrate databases to AWS, resilient, self healing
+
+The source database remains available during the migration
+
+Supports:
+  - Homogeneous migrations: 
+      ex Oracle to Oracle
+  - Heterogeneous migrations: 
+      ex Microsoft SQL Server to Aurora
+
+Continuous Data Replication using CDC
+
+You must create an EC2 instance to perform the replication tasks
+
+
+[Source DB] --> [EC2 instance Running DMS] --> [Target DB]
+
+----
+
+''''
+
+----
+====== DMS Sources and Targets ======
+
+SOURCES:
+  - On-premises and EC2 instances databases: 
+        Oracle, MS SQL Server,MySQL, MariaDB, PostgreSQL,MongoDB, SAP, DB2
+  - Azure: 
+        Azure SQL Database
+  - Amazon RDS: 
+        all including Aurora
+  - Amazon S3
+
+TARGETS:
+  - On-premises and EC2 instances databases: 
+      Oracle, MS SQL Server, MySQL, MariaDB, PostgreSQL, SAP
+  - Amazon RDS including Aurora
+  - Amazon Redshift
+  - Amazon DynamoDB
+  - Amazon S3
+  - ElasticSearch Service
+  - Kinesis Data Streams
+  - DocumentDB
+
+※ 
+  so below servieces 
+  [DynamoDB] [Redshift] [ElasticSearch] [Kinesis] [DocumentDB]
+  could not be the data source 
+
+----
+
+''''
+
+----
+====== AWS Schema Conversion Tool (SCT) ======
+
+Convert your Database’s Schema from one engine to another
+
+- Example OLTP: 
+    (SQL Server or Oracle) to MySQL, PostgreSQL, Aurora
+- Example OLAP: 
+    (Teradata or Oracle) to Amazon Redshift
+
+[source db] ----> [DMS + SCT] ----> [Target DB(different engine)]
+
+You do not need to use SCT if you are migrating the same DB engine
+    Ex: on-premises PostgreSQL => RDS PostgreSQL
+    The DB engine is still PostgreSQL (RDS is the platform)
+
+----
+
+''''
+
+
+----
+====== DMS – Good things to know ======
+
+- Works over VPC Peering, VPN (site to site, software), Direct Connect
+- Supports Full Load, Full Load + CDC, or CDC only
+
+- Oracle:
+    Source: 
+        Supports TDE for the source using “BinaryReader”
+    Target: 
+        Supports BLOBs in tables that have a primary key, and TDE
+
+- ElasticSearch:
+    Source: 
+        does not exist
+    Target: 
+        possible to migrate to DMS from a relational database
+    Therefore DMS cannot be used to replicate ElasticSearch data
+
+----
+
+''''
+
+
+----
+====== Snowball + Database Migration Service (DMS) ======
+
+Larger data migrations can include many terabytes of information.
+
+Can be limited due to network bandwidth or size of data
+
+AWS DMS can use Snowball Edge & Amazon S3 to speed up migration
+
+Following stages:
+  
+  1. You use the AWS Schema Conversion Tool (AWS SCT) 
+    to extract the data locally and move it to an Edge device.
+
+  2. You ship the Edge device or devices back to AWS.
+
+  3. After AWS receives your shipment, 
+    the Edge device automatically loads its data into an Amazon S3 bucket.
+
+  4. AWS DMS takes the files and migrates the data to the target data store.
+    If you are using change data capture (CDC), 
+    those updates are written to the Amazon S3 bucket 
+    and then applied to the target data store.
+
+----
+
 ## 14-110-AWS CART - Cloud Adoption Readiness Tool
+page 557
+
+
+----
+====== AWS Cloud Adoption Readiness Tool (CART) ======
+
+- Helps organizations develop efficient 
+  and effective plans for cloud adoption and migrations
+
+- Transforms your idea of moving to the cloud
+  into a detailed plan that follows AWS best practices
+
+- Answer a set of questions across six perspectives 
+  (business, people, process, platform, operations, security)
+
+- Generates a custom report on your level of migration readiness
+
+----
+image::https://user-images.githubusercontent.com/35751560/177575340-05a40364-11a1-4de9-9b70-fbfc44a0cd9b.png[]
+
+
 ## 14-111-Disaster Recovery
+
+page 557
+
+
+----
+====== Disaster Recovery Overview ======
+
+- Any event that has a negative impact on a company’s business continuity or finances is a disaster
+
+- Disaster recovery (DR) is about preparing for and recovering from a
+disaster
+
+What kind of disaster recovery?
+  - on-premises => on-premises: traditional DR, and very expensive
+  - on-premises => AWS Cloud: hybrid recovery
+  - AWS Cloud Region A => AWS Cloud Region B
+
+
+Need to define two terms:
+- RPO: Recovery Point Objective
+- RTO: Recovery Time Objective
+
+----
+
+''''
+
+----
+====== RPO and RTO ======
+----
+image::https://user-images.githubusercontent.com/35751560/177580551-3eece7cf-b1a0-4015-8180-23a64d7cee0b.png[]
+''''
+
+----
+====== Disaster Recovery Strategies  ======
+
+- Backup and Restore 
+- Pilot Light 
+- Warm Standby 
+- Hot Site / Multi Site Approach
+
+----
+image::https://user-images.githubusercontent.com/35751560/177580712-9e5bd962-82c9-4855-8add-98fbd269160b.png[]
+''''
+
+
+----
+====== Backup and Restore (High RPO) ======
+----
+image::https://user-images.githubusercontent.com/35751560/177580807-fca3cd99-5119-4cd8-95f7-4b3834cd77da.png[]
+''''
+
+
+----
+====== Disaster Recovery – Pilot Light ======
+
+- A small version of the app is always running in the cloud
+- Useful for the critical core (pilot light)
+- Very similar to Backup and Restore
+- Faster than Backup and Restore as critical systems are already up
+
+----
+image::https://user-images.githubusercontent.com/35751560/177580946-83b8c8ec-74c5-43ca-bf30-f19c61f30cb3.png[]
+''''
+
+
+----
+====== Warm Standby ======
+
+- Full system is up and running, but at minimum size 
+- Upon disaster, we can scale to production load
+
+----
+image::https://user-images.githubusercontent.com/35751560/177581126-aa48bc49-7e2d-4a7e-8b89-ced4458cb250.png[]
+''''
+
+
+----
+====== Multi Site / Hot Site Approach ======
+
+- Very low RTO (minutes or seconds) – very expensive 
+- Full Production Scale is running AWS and On Premise
+
+----
+image::https://user-images.githubusercontent.com/35751560/177581293-4a7bb47e-87e4-49ab-bffc-51a951e53416.png[]
+''''
+
+
+----
+====== All AWS Multi Region ======
+----
+image::https://user-images.githubusercontent.com/35751560/177581390-c50d1de0-2a16-4ca8-aa8c-a5578db78c25.png[]
+''''
+
+----
+====== Disaster Recovery Tips ======
+
+Backup 
+  - EBS Snapshots, RDS automated backups / Snapshots, etc… 
+  - Regular pushes to S3 / S3 IA / Glacier, 
+    Lifecycle Policy, 
+    Cross Region Replication 
+  - From on-premises: 
+      Snowball or Storage Gateway 
+
+High Availability 
+  - Use Route53 to migrate DNS over from Region to Region 
+  - RDS Multi-AZ, ElastiCache Multi-AZ, EFS, S3 
+  - Site to Site VPN as a recovery from Direct Connect 
+
+Replication 
+  - RDS Replication (Cross Region), 
+    AWS Aurora + Global Database 
+  - Database replication from on-premises to RDS 
+  - Storage Gateway 
+
+Automation 
+  - CloudFormation / Elastic Beanstalk to re-create a whole new environment 
+  - Recover / Reboot EC2 instances with CloudWatch if alarms fail 
+  - AWS Lambda functions for customized automations 
+
+Chaos 
+  - Netflis has a “simian-army” randomly terminating EC2
+  - or you can refer the next session : 
+      AWS FIS - Fault Injection Simulator
+
+----
+
 ## 14-112-AWS FIS - Fault Injection Simulator
+page 568
+
+----
+====== AWS Fault Injection Simulator (FIS) ======
+
+
+- A fully managed service for running fault injection experiments on AWS workloads
+
+- Based on Chaos Engineering 
+    stressing an application by creating disruptive events (e.g., sudden increase in CPU or memory),
+    observing how the system responds, and implementing improvements
+
+- Helps you uncover hidden bugs and performance bottlenecks
+
+- Supports the following AWS services: 
+    EC2, ECS, EKS, RDS…
+
+- Use pre-built templates that generate the desired disruptions
+
+----
+image::https://user-images.githubusercontent.com/35751560/177586152-fe7130b4-305a-4015-bda6-8e6adf29948a.png[]
+
+
+
 ## 14-113-VM Migrations Services
 
+page 569
+
+----
+====== AWS Application Discovery Service ======
+
+Plan migration projects by gathering information about on-premises data centers
+
+Server utilization data and dependency mapping are important for migrations
+
+Agentless Discovery 
+  (AWS Agentless Discovery Connector)
+  - Open Virtual Appliance (OVA) package that can be deployed to a VMware host
+  - VM inventory, configuration, and performance history 
+    such as CPU, memory, and disk usage
+  - OS agnostic
+
+Agent-based Discovery 
+  (AWS Application Discovery Agent)
+  - System configuration, system performance, running processes, 
+    and details of the network connections between systems
+  - Supports Microsoft Server, Amazon Linux, Ubuntu, RedHat, CentOS, SUSE…
+
+Resulting data can be exported as CSV or viewed within AWS Migration Hub
+Data can be explorer using pre-defined queries in Amazon Athena
+
+----
+
+''''
+
+----
+====== AWS Application Migration Service (MGN) ======
+
+The “AWS evolution” of CloudEndure Migration, replacing AWS Server Migration Service (SMS)
+
+- Lift-and-shift (rehost) solution which simplify migrating applications to AWS
+- Converts your physical, virtual, and cloud-based servers to run natively on AWS
+- Supports wide range of platforms, Operating Systems, and databases
+- Minimal downtime, reduced costs
+
+----
+image::https://user-images.githubusercontent.com/35751560/177587065-c39c010b-e1fb-4c28-8952-51207a2fb540.png[]
+''''
+
+----
+====== AWS Elastic Disaster Recovery (DRS) ======
+
+Used to be named “CloudEndure Disaster Recovery”
+
+- Quickly and easily recover your physical, virtual, and cloud-based servers into AWS
+- Example: 
+    protect your most critical databases (including Oracle, MySQL, and SQL Server),
+    enterprise apps (SAP), protect your data from ransomware attacks, …
+- Continuous block-level replication for your servers
+
+----
+image::https://user-images.githubusercontent.com/35751560/177587267-c4e6530b-3e6e-4e97-ad54-bc6ec6248b42.png[]
+''''
 
 
 ----
-====== AAAAAA ======
+====== On-premises strategy with AWS ======
 
+Ability to download Amazon Linux 2 AMI as a VM (.iso format)
+  - VMWare, KVM, VirtualBox (Oracle VM), Microsoft Hyper-V
 
-----
-image::[]
+AWS Application Discovery Service
+  - Gather information about your on-premises servers to plan a migration
+  - Server utilization and dependency mappings
+  - Track with AWS Migration Hub
 
+AWS Application Migration Service (MGN)
+  - Replacing AWS Server Migration Services & CloudEndure Migration
+  - Incremental replication of on-premises live servers to AWS
+  - Migrates the entire VM into AWS
 
-----
-====== AAAAAA ======
+AWS Elastic Disaster Recovery (DRS)
+  - Replacing CloudEndure Disaster Recovery
+  - Recover on-premises workloads onto AWS
 
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
+AWS Database Migration Service (DMS)
+  - replicate 
+      on-premises => AWS , 
+      AWS => AWS, 
+      AWS => on-premises
+  - Works with various database technologies 
+    (Oracle, MySQL, DynamoDB, etc..)
 
 ----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-

@@ -1,104 +1,396 @@
 
 ## 13-98-Cost Allocation Tags
+page 507
+----
+====== AWS Cost Allocation Tags ======
+
+With Tags 
+  we can track resources that relate to each other
+With Cost Allocation Tags   
+  we can enable detailed costing reports
+Just like Tags, 
+  but they show up as columns in Reports
+
+AWS Generated Cost Allocation Tags
+  - Automatically applied to the resource you create
+  - Starts with Prefix aws: (e.g. aws: createdBy)
+  - They’re not applied to resources created before the activation
+
+User tags
+  - Defined by the user
+  - Starts with Prefix user:
+
+Cost Allocation Tags just appear in the Billing Console
+Takes up to 24 hours for the tags to show up in the report
+
+----
+
 ## 13-99-AWS Tag Editor
+page 508
+
+----
+====== AWS Tag Editor ======
+
+- Allows you to manage tags of multiple resources at once 
+- You can add/update/delete tags 
+- Search tagged/untagged resources in all AWS Regions
+
+----
+image::https://user-images.githubusercontent.com/35751560/177377910-77d29df7-3321-4cd4-a851-3e9326796e11.png[]
+
+
 ## 13-100-Trusted Advisor
+page 509
+
+----
+====== Trusted Advisor ======
+
+No need to install anything – high level AWS account assessment
+
+Analyze your AWS accounts and provides recommendation:
+  - Cost Optimization & Recommendations
+  - Performance
+  - Security
+  - Fault Tolerance
+  - Service Limits
+
+Core Checks and recommendations – all customers
+
+Can enable weekly email notification from the console
+
+Full Trusted Advisor – Available for Business & Enterprise support plans
+  - Ability to set CloudWatch alarms when reaching limits
+  - Programmatic Access using AWS Support API
+
+----
+''''
+----
+====== AWS Support Plans ======
+----
+image::https://user-images.githubusercontent.com/35751560/177383162-ffdc73ea-ba5d-4fef-9850-df8983b56cf9.png[]
+
+''''
+
+----
+====== Trusted Advisor – Good to know ======
+
+Can check if an S3 bucket is made public
+  - But cannot check for S3 objects that are public inside of your bucket!
+  - Use CloudWatch Events / S3 Events instead
+
+Service Limits
+  - Limits can only be monitored in Trusted Advisor 
+    (cannot be changed)
+  - Cases have to be created manually in AWS Support Centre to increase limits
+  - OR use the new AWS Service Quotas service 
+    (new service - has an API)
+
+※ view below for more information
+   https://aws.amazon.com/jp/solutions/implementations/limit-monitor/
+----
+image::https://user-images.githubusercontent.com/35751560/177383474-1a34ca9e-23c4-4cdc-ad22-9d4f14077f5a.png[]
+
 ## 13-101-EC2 Launch Types & Savings Plan
+page 512
+----
+====== EC2 Instance Launch Types ======
+
+On Demand Instances: 
+  short workload, predictable pricing, reliable
+
+Spot Instances: 
+  short workloads, for cheap, can lose instances (not reliable)
+
+Reserved: (MINIMUM 1 year)
+  Reserved Instances: 
+    long workloads
+  Convertible Reserved Instances: 
+    long workloads with flexible instances
+
+Dedicated Instances: 
+  no other customers will share your hardware
+
+Dedicated Hosts: 
+  book an entire physical server, control instance placement
+  - Great for software licenses that operate at the core, or socket level
+  - Can define host affinity so that instance reboots are kept on the same host
+
+----
+
+
+''''
+
+----
+====== AWS Savings Plan ======
+
+New pricing model to get a discount based on long-term usage
+
+Commit to a certain type of usage: 
+  ex $10 per hour for 1 to 3 years
+Any usage beyond the savings plan is billed at the on-demand price
+
+EC2 Instance Savings plan 
+  (up to 72% - same discount as Standard RIs)
+  - Select instance family (e.g. M5, C5…), 
+    and locked to a specific region
+  - Flexible across size (m5.large to m5.4xlarge), 
+    OS (Windows to Linux), 
+    tenancy(dedicated or default)
+
+Compute Savings plan 
+  (up to 66% - same discount as Convertible RIs)
+  - Ability to move between instance family (move from C5 to M5), 
+    region (Ireland to US),
+    compute type (EC2, Fargate, Lambda), 
+    OS & tenancy
+
+SageMaker Savings plan (up to 64% off)
+
+----
+
+
+
 ## 13-102-S3 Cost Savings
+
+page 514
+----
+====== S3 Storage Classes ======
+
+- Standard - General Purpose
+- Standard-Infrequent Access (IA)
+- One Zone-Infrequent Access
+- Glacier Instant Retrieval
+- Glacier Flexible Retrieval
+- Glacier Deep Archive
+- Intelligent Tiering
+
+Can move between classes manually or using S3 Lifecycle configurations
+
+----
+
+''''
+
+----
+====== S3 – Other Cost Savings ======
+
+
+S3 Select & Glacier Select: save in network and CPU cost
+
+S3 Lifecycle Rules: 
+  transition objects between tiers
+
+Compress objects to save space
+
+S3 Requester Pays:
+  - In general, bucket owners pay for all Amazon S3 storage and data transfer costs associated with their bucket
+  - With Requester Pays buckets, 
+    the requester instead of the bucket owner pays the cost of 
+    the request and the data download from the bucket
+  - The bucket owner always pays the cost of storing data
+  - Helpful when you want to share large datasets with other accounts
+  - If an IAM role is assumed, the owner account of that role pays for the request
+
+----
 ## 13-103-S3 Storage Classes - Reminder
+page 516
+----
+====== S3 Storage Classes ======
+
+- Standard - General Purpose
+- Standard-Infrequent Access (IA)
+- One Zone-Infrequent Access
+- Glacier Instant Retrieval
+- Glacier Flexible Retrieval
+- Glacier Deep Archive
+- Intelligent Tiering
+
+Can move between classes manually or using S3 Lifecycle configurations
+
+----
+
+
+''''
+
+----
+====== S3 Durability and Availability ======
+
+Durability:
+- High durability (99.999999999%, 11 9’s) of objects across multiple AZ
+- If you store 10,000,000 objects with Amazon S3, 
+  you can on average expect to incur a loss of a single object 
+  once every 10,000 years
+- Same for all storage classes
+  (good to know)
+
+Availability:
+- Measures how readily available a service is
+- Varies depending on storage class
+- Example: S3 standard has 99.99% availability 
+  = not available 53 minutes a year
+
+----
+
+''''
+
+----
+====== S3 Standard – General Purpose ======
+
+- 99.99% Availability
+- Used for frequently accessed data
+- Low latency and high throughput
+- Sustain 2 concurrent facility failures
+
+Use Cases: 
+  Big Data analytics, 
+  mobile & gaming applications, 
+  content distribution…
+
+----
+
+
+----
+====== S3 Storage Classes – Infrequent Access ======
+
+- For data that is less frequently accessed, 
+  but requires rapid access when needed
+
+- Lower cost than S3 Standard
+
+Amazon S3 Standard-Infrequent Access 
+  (S3 Standard-IA)
+  - 99.9% Availability
+  - Use cases: 
+      Disaster Recovery, backups
+
+Amazon S3 One Zone-Infrequent Access 
+  (S3 One Zone-IA)
+  - High durability (99.999999999%) in a single AZ; 
+    data lost when AZ is destroyed
+  - 99.5% Availability
+  - Use Cases: 
+      Storing secondary backup copies of on-premise data, 
+      or data you can recreate
+
+----
+
+''''
+----
+====== Amazon S3 Glacier Storage Classes ======
+
+- Low-cost object storage meant for archiving / backup
+- Pricing: 
+    price for storage + object retrieval cost
+
+Amazon S3 Glacier Instant Retrieval
+  - Millisecond retrieval, great for data accessed once a quarter
+  - Minimum storage duration of 90 days
+
+Amazon S3 Glacier Flexible Retrieval 
+  (formerly Amazon S3 Glacier):
+  - Expedited (1 to 5 minutes), Standard (3 to 5 hours), Bulk (5 to 12 hours) – free
+  - Minimum storage duration of 90 days
+
+Amazon S3 Glacier Deep Archive – for long term storage:
+  - Standard (12 hours), Bulk (48 hours)
+  - Minimum storage duration of 180 days
+
+----
+
+
+''''
+
+----
+====== S3 Intelligent-Tiering ======
+
+- Small monthly monitoring and auto-tiering fee
+- Moves objects automatically between Access Tiers based on usage
+- There are no retrieval charges in S3 Intelligent-Tiering
+
+- Frequent Access tier (automatic): default tier
+- Infrequent Access tier (automatic): objects not accessed for 30 days
+- Archive Instant Access tier (automatic): objects not accessed for 90 days
+- Archive Access tier (optional): configurable from 90 days to 700+ days
+- Deep Archive Access tier (optional): config. from 180 days to 700+ days
+
+----
+
+''''
+
+----
+====== S3 Storage Classes Comparison ======
+※ https://aws.amazon.com/s3/storage-classes/
+----
+image::https://user-images.githubusercontent.com/35751560/177389156-2a6866fc-b636-48db-9f3f-bb440dc391f1.png[]
+
+''''
+
+----
+====== S3 Storage Classes – Price Comparison Example: us-east-1 ======
+※ https://aws.amazon.com/s3/pricing/
+----
+image::https://user-images.githubusercontent.com/35751560/177389301-56e0b513-1bdb-4489-9cc7-4a47a6a98aaa.png[]
+
+
 ## 13-104-AWS Budgets & Cost Explorer
+page 524
 
 ----
-====== AAAAAA ======
+====== AWS Budgets ======
+
+Create budget and send alarms when costs exceeds the budget
+
+4 types of budgets: 
+  - Usage
+  - Cost
+  - Reservation
+  - Savings Plans
+
+For Reserved Instances (RI)
+  - Track utilization
+  - Supports EC2, ElastiCache, RDS, Redshift
 
 
-----
-image::[]
+Up to 5 SNS notifications per budget
 
+Can filter by: 
+  - Service           - Type
+  - Linked Account    - Region
+  - Tag               - Availability Zone
+  - Purchase Option   - API Operation
+  - Instance          - etc…
 
-----
-====== AAAAAA ======
+Same options as AWS Cost Explorer!
 
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
+2 budgets are free, then $0.02/day/budget
 
 ----
-====== AAAAAA ======
 
 
-----
-image::[]
-
+''''
 
 ----
-====== AAAAAA ======
+====== Cost Explorer ======
 
+Visualize, understand, and manage your AWS costs and usage over time
 
-----
-image::[]
+Create custom reports that analyze cost and usage data.
 
+Analyze your data at a high level: 
+  total costs and usage across all accounts
 
-----
-====== AAAAAA ======
+Or Monthly, hourly, resource level granularity
 
+Choose an optimal Savings Plan 
+(to lower prices on your bill)
 
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
+Forecast usage up to 12 months based on previous usage
 
 ----
-image::[]
 
-
-----
-====== AAAAAA ======
-
+''''
 
 ----
-image::[]
-
-
+====== Cost Explorer – Example ======
 ----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
+image::https://user-images.githubusercontent.com/35751560/177390268-32a4481b-1eec-4315-9dc2-d8c8abd804a1.png[]
 

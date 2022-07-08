@@ -29,14 +29,22 @@ account.
  
 Which solution should the solutions architect recommend to meet these requirements? 
 ----
-A) Use AWS Organizations to add each AWS account to the master account. Create a service control 
-policy (SCP) that uses the ec2:instanceType condition key to prevent the launch of high-cost 
+A) 
+Use AWS Organizations to add each AWS account to the master account. 
+Create a service control policy (SCP) that uses the 
+ec2:instanceType condition key to prevent the launch of high-cost 
 instance types in each account. 
+----
+----
 B) Attach a new customer-managed IAM policy to an IAM group in each account that uses 
 the ec2:instanceType condition key to prevent the launch of high-cost instance types. Place all of the 
 existing IAM users in each group. 
+----
+----
 C) Enable billing alerts on each AWS account. Create Amazon CloudWatch alarms that send an Amazon 
 SNS notification to the account administrator whenever their account exceeds the spending budget. 
+----
+----
 D) Enable Cost Explorer in each account. Regularly review the Cost Explorer reports for each account to 
 ensure spending does not exceed the planned budget.
 ----

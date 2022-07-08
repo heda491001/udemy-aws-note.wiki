@@ -1,114 +1,405 @@
 
 
 ## 16-124-Other Services
+
 ## 16-125-CICD
+
+page 623
+
+----
+====== Continuous Integration ======
+
+- Developers push the code to a code repository often 
+  (GitHub / CodeCommit / Bitbucket / etc…)
+
+- A testing / build server checks the code as soon as it’s pushed 
+  (CodeBuild / Jenkins CI / etc…)
+
+- The developer gets feedback about the tests and checks that have passed / failed
+
+- Find bugs early, fix bugs
+- Deliver faster as the code is tested
+- Deploy often
+- Happier developers, as they’re unblocked
+
+----
+image::https://user-images.githubusercontent.com/35751560/177786833-bed3afd9-4efd-48c4-bf93-10084ea8659b.png[]
+
+''''
+
+----
+====== Continuous Delivery ======
+
+- Ensure that the software can be released reliably whenever needed.
+- Ensures deployments happen often and are quick
+- Shift away from “one release every 3 months” to ”5 releases a day”
+- That usually means automated deployment 
+  - CodeDeploy
+  - Jenkins CD
+  - Spinnaker
+  - Etc… 
+
+----
+image::https://user-images.githubusercontent.com/35751560/177787354-620fb4ab-226c-4393-9741-f46e2b41b3fe.png[]
+
+''''
+
+----
+====== Technology Stack for CICD ======
+----
+image::https://user-images.githubusercontent.com/35751560/177787535-b68c04bc-b1f0-40b7-a369-736134ec858e.png[]
+
+''''
+
+----
+====== CICD Architecture ======
+----
+image::https://user-images.githubusercontent.com/35751560/177789199-24ba0696-4954-4c7e-9098-7aa80d555b76.png[]
+
+''''
+
+----
+====== CodeCommit Trigger for AWS Lambda ======
+
+- Every push to CodeCommit can trigger a Lambda function
+- The Lambda function can scan for leaked AWS credentials on every code push, and disable them automatically to remedy the issue
+
+----
+image::https://user-images.githubusercontent.com/35751560/177789351-0b254e90-4c34-40e0-bfff-cecef2b0d580.png[]
+
+''''
+
+----
+====== Good to know – CICD ======
+
+- You can use a manual approval stage in CodePipeline
+- Running unit tests CodeCommit + CodeBuild + Code Pipeline
+----
+image::https://user-images.githubusercontent.com/35751560/177789562-72ba5e0e-160b-4191-abd7-8b7824aefabf.png[]
+----
+- Build and Store Docker Images: CodeBuild + ECR
+----
+image::https://user-images.githubusercontent.com/35751560/177789662-095cf9bb-d0b2-4f93-a40b-eca8045107ca.png[]
+----
+- Automated CloudFormation deployment: CodePipeline
+
+----
+
+''''
+
 ## 16-126-CloudSearch
+
+page 629
+
+----
+====== CloudSearch ======
+
+- Managed service to setup, manage and scale a search solution
+- Managed alternative to ElasticSearch
+- Free text, Boolean, autocomplete suggestions, geospatial search…
+
+----
+image::https://user-images.githubusercontent.com/35751560/177808368-6e0eee70-b054-489f-9bc6-9b36660d5e07.png[]
+
+''''
+
 ## 16-127-Alexa for Business, Lex & Connect
+
+page 630
+
+----
+====== AAAAAA ======
+
+Alexa for Business:
+  - Use Alexa to help employees be more productive in meeting rooms and their desk
+  - Measure and increase the utilization of meeting rooms in their workplace
+
+Amazon Lex: (same technology that powers Alexa)
+  - Automatic Speech Recognition (ASR) to convert speech to text
+  - Natural Language Understanding to recognize the intent of text, callers
+  - Helps build chatbots, call center bots
+
+Amazon Connect:
+  - Receive calls, create contact flows, cloud-based virtual contact center
+  - Can integrate with other CRM systems or AWS
+
+----
+image::https://user-images.githubusercontent.com/35751560/177808613-46ea607f-e3d0-47c7-96cb-e714993a796c.png[]
+
+
 ## 16-128-AWS Rekognition
+page 631
+
+
+----
+====== AWS Rekognition ======
+
+- Find objects, people, text, scenes in images and videos using ML
+- Facial analysis and facial search to do user verification, people counting
+- Create a database of “familiar faces” or compare against celebrities
+
+Use cases:
+  - Labeling
+  - Content Moderation
+  - Text Detection
+  - Face Detection and Analysis (gender, age range, emotions…)
+  - Face Search and Verification
+  - Celebrity Recognition
+  - Pathing (ex: for sports game analysis)
+
+----
+image::https://user-images.githubusercontent.com/35751560/177808854-94d1bc06-7f98-459b-8c63-5b7bb24d6681.png[]
+
+''''
 ## 16-129-Kinesis Video Streams
+page 633
+
+----
+====== Kinesis Video Streams ======
+
+One video stream per streaming device (producers)
+  - Security cameras, body worn camera, smartphone
+  - Can use a Kinesis Video Streams Producer library
+
+Underlying data is stored in S3 
+  (but we don’t have access to it)
+
+Cannot output the stream data to S3 
+  (must build custom solution)
+
+Consumers:
+  - Consumed by EC2 instances for real time analysis, or in batch
+  - Can leverage the Kinesis Video Stream Parser Library
+  - Integration with AWS Rekognition for facial detection
+
+----
+
+''''
+
+----
+====== Video Streaming & Rekognition ======
+----
+image::https://user-images.githubusercontent.com/35751560/177902374-f55809a7-ea98-49dd-ae7d-9982b458703c.png[]
+
 ## 16-130-AWS WorkSpaces & Amazon AppStream 2.0
+page 635
+
+----
+====== AWS WorkSpaces ======
+
+- Managed, Secure Cloud Desktop
+- Great to eliminate management of on-premises VDI 
+  (Virtual Desktop Infrastructure)
+- On Demand, pay per by usage
+- Secure, Encrypted, Network Isolation
+- Integrated with Microsoft Active Directory
+
+----
+image::https://user-images.githubusercontent.com/35751560/177902468-65f4f38f-2d1c-456e-bd1b-f5d74bcc564c.png[]
+
+''''
+
+----
+====== AWS WorkSpaces ======
+
+WorkSpaces Application Manager (WAM)
+  - Deploy and Manage applications as virtualized application containers
+  - Provision at scale, and keep the applications updated using WAM
+
+Windows Updates
+  - By default, Amazon Workspaces are configured to install software updates
+  - Amazon WorkSpaces with Windows will have Windows Update turned on
+  - You have full control over the Windows Update frequency
+
+Maintenance Windows
+  - Updates are installed during maintenance windows (you define them)
+  - Always On WorkSpaces: 
+        default is from 00h00 to 04h00 on Sunday morning
+  - AutoStop WorkSpaces: 
+        automatically starts once a month to install updates
+  - Manual maintenance: 
+        you define your windows and perform maintenance
+
+----
+
+
+''''
+
+
+----
+====== Amazon AppStream 2.0 ======
+
+- Desktop Application Streaming Service
+- Deliver to any computer, without acquiring, provisioning infrastructure
+- The application is delivered from within a web browser
+
+----
+
+
+''''
+
+
+----
+====== Amazon AppStream 2.0 vs WorkSpaces ======
+
+Workspaces
+  - Fully managed VDI and desktop available
+  - The users connect to the VDI and open native or WAM applications
+  - Workspaces are on-demand or always on
+
+AppStream 2.0
+  - Stream a desktop application to web browsers (no need to connect to a VDI)
+  - Works with any device (that has a web browser)
+  - Allow to configure an instance type per application type (CPU, RAM, GPU)
+
+----
+
+
+''''
+
 ## 16-131-Amazon Mechanical Turk
+page 639
+
+----
+====== Amazon Mechanical Turk ======
+
+- Crowdsourcing marketplace to perform simple human tasks
+- Distributed virtual workforce.
+- Integrates with SWF natively, does not integrate with Step Functions
+
+Example:
+  - You have a list of 10,000 restaurant names in your area and you want to get the
+  telephone number, opening hours, address, etc…
+  - Assume the restaurant name is not perfect, therefore Google API cannot help
+  - You distribute the task on Mechanical Turk and humans will fill your database
+
+Other use cases: 
+  image classification, data collection, business processing 
+
+----
+
 ## 16-132-AWS Device Farm
+page 640
+
+
+
+----
+====== AWS Device Farm ======
+
+- Application testing service for your mobile and web applications
+- Test across real browsers and real mobiles devices
+- Fully automated using framework 
+- Improve the quality of web and mobile apps 
+- Generates videos and logs to document the issues encountered
+- Can remotely log-in to devices for debugging
+
+----
+image::https://user-images.githubusercontent.com/35751560/177903065-5b3b8710-b7f5-405c-b03e-b4792dd21971.png[]
+
+
 ## 16-133-Amazon Macie
+page 641
+----
+====== AWS Macie ======
+
+Amazon Macie 
+  is a fully managed data security and data privacy service 
+  that uses machine learning and pattern matching 
+  to discover and protect your sensitive data in AWS.
+
+Macie helps 
+  identify and alert you to sensitive data, 
+  such as personally identifiable information (PII)
+
+----
+image::https://user-images.githubusercontent.com/35751560/177903222-5b4e36bd-689d-439d-a85a-99bc98ca3f59.png[]
+
+
+
 ## 16-134-Amazon Transcribe
+page 642
+
+----
+====== Amazon Transcribe ======
+
+- Automatically convert speech to text
+- Uses a deep learning process called automatic speech recognition (ASR) to convert speech to text quickly and accurately
+
+
+Use cases:
+  - transcribe customer service calls
+  - automate closed captioning and subtitling
+  - generate metadata for media assets to create a fully searchable archive
+
+----
+
 ## 16-135-Amazon WorkDocs
+page 643
+----
+====== Amazon WorkDocs ======
+
+- Alternative to Google Drive / OneDrive / etc
+- A secure content management system that can be accessed through API calls from external customer apps
+- Historical versions of files is kept for easy rollback
+- Create, store, sync, and share files from any location
+- Content encrypted at rest and in-transit
+- Approval workflow, reminders, notifications
+- WorkDocs Drive – native desktop application
+
+----
+image::https://user-images.githubusercontent.com/35751560/177903452-e5b50a1b-8f6d-44de-8fed-ef7c8ac91247.png[]
+
+
 ## 16-136-Other Services Summary
 
 
 
 
 ----
-====== AAAAAA ======
+====== One-liner summary of each service ======
 
+To help you remember them quickly before going into the exam
 
-----
-image::[]
+CodeCommit: 
+  store code in version-controlled repositories. Code can live on multiple branches
 
+CodeBuild:  
+  build & test code on-demand in your CICD pipelines.
 
-----
-====== AAAAAA ======
+CodeDeploy: 
+  deploy code on EC2, ASG, Lambda or ECS
 
+CodePipeline: 
+  orchestrate CICD pipelines. If using CodeCommit as a source, matches to only one branch
 
-----
-image::[]
+CloudSearch: 
+  managed search solution to perform a full-text search, auto-completion in your applications
 
+Alexa for Business: 
+  use Alexa to help employees be more productive in meeting rooms and their desk
 
-----
-====== AAAAAA ======
+Lex: 
+  Automatic Speech Recognition (ASR) to convert speech to text. Helpful to build chatbots
 
+Connect: 
+  receive calls, create contact flows, cloud-based virtual contact center
 
-----
-image::[]
+Rekognition: 
+  find objects, people, text, scenes in images and videos using Machine Learning
 
+Kinesis Video Stream: 
+  one stream per video device, analyze using EC2 instances or Rekognition
 
-----
-====== AAAAAA ======
+WorkSpaces: 
+  on-demand Windows workstations. WAM is used to manage applications
 
+AppStream 2.0: 
+  stream desktop applications into web browsers
 
-----
-image::[]
+Mechanical Turk: 
+  Crowdsourcing marketplace to perform simple human tasks, integration with SWF
 
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
+Device Farm: 
+  Application testing service for your mobile and web applications across real devices
 
 ----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
-
-----
-====== AAAAAA ======
-
-
-----
-image::[]
-
